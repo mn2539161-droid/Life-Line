@@ -18,12 +18,60 @@
       --success: #16a34a;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
+
+    /* 7 Themes */
+    [data-theme="ocean"] {
+      --bg: #f0f9ff; --card: #ffffff; --text: #0f172a; --muted: #475569;
+      --primary: #0284c7; --primary-hover: #0369a1; --primary-soft: #e0f2fe; --border: #bae6fd;
+    }
+    [data-theme="emerald"] {
+      --bg: #ecfdf5; --card: #ffffff; --text: #064e3b; --muted: #4b7c6b;
+      --primary: #059669; --primary-hover: #047857; --primary-soft: #d1fae5; --border: #a7f3d0;
+    }
+    [data-theme="purple"] {
+      --bg: #f5f3ff; --card: #ffffff; --text: #1e1b4b; --muted: #5b5680;
+      --primary: #7c3aed; --primary-hover: #6d28d9; --primary-soft: #ede9fe; --border: #ddd6fe;
+    }
+    [data-theme="coral"] {
+      --bg: #fff7ed; --card: #ffffff; --text: #291d18; --muted: #7c5e52;
+      --primary: #ea580c; --primary-hover: #c2410c; --primary-soft: #ffedd5; --border: #fed7aa;
+    }
+    [data-theme="midnight"] {
+      --bg: #090d16; --card: #111827; --text: #f8fafc; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-hover: #2563eb; --primary-soft: #1e293b; --border: #1f2937;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="rose"] {
+      --bg: #fff1f2; --card: #ffffff; --text: #2c1218; --muted: #7d545e;
+      --primary: #e11d48; --primary-hover: #be123c; --primary-soft: #ffe4e6; --border: #fecdd3;
+    }
+    [data-theme="indigo"] {
+      --bg: #eef2ff; --card: #ffffff; --text: #171940; --muted: #535884;
+      --primary: #4f46e5; --primary-hover: #4338ca; --primary-soft: #e0e7ff; --border: #c7d2fe;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.18s ease;
     }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -32,6 +80,7 @@
       justify-content: center;
       align-items: center;
     }
+
     .app-shell {
       width: 100%;
       max-width: 460px;
@@ -44,6 +93,7 @@
       position: relative;
       overflow: hidden;
     }
+
     @media (min-width: 500px) {
       .app-shell {
         height: 92vh;
@@ -51,7 +101,9 @@
         border: 1px solid var(--border);
       }
     }
+
     .hidden { display: none !important; }
+
     .auth-screen {
       flex: 1;
       overflow-y: auto;
@@ -60,8 +112,10 @@
       flex-direction: column;
       justify-content: center;
       gap: 18px;
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card) 55%);
+      animation: slideUp 0.3s ease;
     }
+
     .brand-badge {
       display: inline-flex;
       align-items: center;
@@ -70,16 +124,20 @@
       font-size: 20px;
       color: var(--primary);
     }
+
     .hero-title { font-size: 26px; line-height: 1.2; font-weight: 800; }
     .hero-title span { color: var(--primary); }
     .hero-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      animation: slideUp 0.25s ease;
     }
+
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -88,6 +146,7 @@
       border-radius: 12px;
       margin-bottom: 16px;
     }
+
     .tab-btn {
       border: none;
       background: transparent;
@@ -98,19 +157,22 @@
       color: var(--muted);
       cursor: pointer;
     }
+
     .tab-btn.active {
       background: var(--card);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
+
     .field { margin-bottom: 12px; }
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 5px;
-      color: #334155;
+      color: var(--muted);
     }
+
     .input, .textarea {
       width: 100%;
       border: 1px solid var(--border);
@@ -118,10 +180,15 @@
       padding: 11px 13px;
       font-size: 14px;
       outline: none;
-      background: #fff;
+      background: var(--card);
       color: var(--text);
     }
-    .input:focus, .textarea:focus { border-color: var(--primary); }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
     .btn {
       border: none;
       border-radius: 11px;
@@ -134,23 +201,30 @@
       justify-content: center;
       gap: 6px;
     }
+
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+
     .error-text { color: var(--danger); font-size: 12px; margin-bottom: 10px; }
     .success-text { color: var(--success); font-size: 12px; margin-bottom: 10px; }
+
     .main-app { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
     .topbar {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #fff;
+      background: var(--card);
     }
+
     .topbar-title { font-size: 18px; font-weight: 800; }
+
     .id-chip {
       background: var(--primary-soft);
       color: var(--primary);
@@ -159,47 +233,134 @@
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+      border: 1px solid var(--border);
     }
-    .view-container { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
+
+    .view-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    /* Styled Search Bar */
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
     .search-box {
       width: 100%;
       border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px 14px;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 11px 36px 11px 38px;
       font-size: 14px;
-      margin-bottom: 14px;
       outline: none;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .chat-list { display: flex; flex-direction: column; gap: 10px; }
+
     .chat-row {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
+      animation: popIn 0.22s ease;
     }
+
+    .chat-row:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .avatar-wrap { position: relative; flex-shrink: 0; }
+
     .avatar {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
       color: #fff;
       font-weight: 800;
       font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
     }
-    .avatar-xl { width: 88px; height: 88px; font-size: 28px; margin: 0 auto 10px; }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-xl {
+      width: 92px;
+      height: 92px;
+      font-size: 28px;
+      margin: 0 auto 10px;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid var(--card);
+      animation: pulseDot 2s infinite;
+    }
+
     .row-main { flex: 1; min-width: 0; }
-    .row-name { font-weight: 700; font-size: 14px; }
+    .row-name {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .row-sub {
       font-size: 12px;
       color: var(--muted);
@@ -208,30 +369,41 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
+
+    .typing-label {
+      color: var(--primary);
+      font-weight: 700;
+      font-style: italic;
+    }
+
     .conversation-view {
       position: absolute;
       inset: 0;
-      background: #f8fafc;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       z-index: 20;
+      animation: slideUp 0.2s ease;
     }
+
     .conv-header {
-      background: #fff;
+      background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+
     .conv-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--card);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -240,6 +412,7 @@
       font-size: 14px;
       font-weight: 700;
     }
+
     .call-banner {
       background: var(--primary);
       color: #fff;
@@ -250,6 +423,7 @@
       font-size: 13px;
       font-weight: 600;
     }
+
     .messages-area {
       flex: 1;
       overflow-y: auto;
@@ -258,60 +432,173 @@
       flex-direction: column;
       gap: 10px;
     }
+
+    .msg-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: popIn 0.2s ease;
+    }
+
+    .msg-row.me { justify-content: flex-end; }
+    .msg-row.them { justify-content: flex-start; }
+
+    .reply-trigger {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      opacity: 0.75;
+    }
+
+    .reply-trigger:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      opacity: 1;
+    }
+
     .bubble {
-      max-width: 78%;
+      max-width: 76%;
       padding: 10px 13px;
       border-radius: 16px;
       font-size: 14px;
       line-height: 1.4;
       word-break: break-word;
     }
+
     .bubble.me {
-      align-self: flex-end;
       background: var(--primary);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
+
     .bubble.them {
-      align-self: flex-start;
-      background: #fff;
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-bottom-left-radius: 4px;
     }
-    .bubble-time { font-size: 10px; opacity: 0.75; margin-top: 4px; text-align: right; }
+
+    .quoted-box {
+      font-size: 11px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      margin-bottom: 6px;
+      border-left: 3px solid currentColor;
+      background: rgba(128, 128, 128, 0.14);
+      opacity: 0.92;
+    }
+
+    .bubble-meta {
+      font-size: 10px;
+      opacity: 0.8;
+      margin-top: 4px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .reply-bar {
+      background: var(--primary-soft);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      animation: slideUp 0.15s ease;
+    }
+
     .msg-form {
-      background: #fff;
+      background: var(--card);
       border-top: 1px solid var(--border);
       padding: 10px 12px;
       display: flex;
       gap: 8px;
     }
-    .msg-form .input { flex: 1; margin: 0; }
+
+    .msg-form .input { flex: 1; margin: 0; border-radius: 14px; }
+
     .profile-box {
       text-align: center;
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px 18px;
+      padding: 20px 16px;
+      animation: popIn 0.25s ease;
     }
+
     .id-box {
-      margin: 16px auto;
+      margin: 14px auto;
       padding: 14px 18px;
       border-radius: 14px;
-      border: 1px dashed #93c5fd;
+      border: 1px dashed var(--primary);
       background: var(--primary-soft);
       max-width: 280px;
     }
+
     .id-box .label { font-size: 11px; font-weight: 700; color: var(--muted); }
     .id-box .value { font-size: 26px; font-weight: 800; color: var(--primary); letter-spacing: 2px; margin-top: 4px; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .theme-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .theme-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
-      background: #fff;
+      background: var(--card);
       padding: 6px 4px;
     }
+
     .nav-btn {
       border: none;
       background: transparent;
@@ -326,6 +613,7 @@
       color: var(--muted);
       cursor: pointer;
     }
+
     .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
     .empty-state { text-align: center; padding: 36px 18px; color: var(--muted); font-size: 13px; }
   </style>
@@ -337,7 +625,7 @@
       <div class="brand-badge">💬 Life Line</div>
       <h1 class="hero-title">Real-time chat with your <span>Private ID.</span></h1>
       <p class="hero-sub">
-        Create an account to get a unique 9-digit Private ID. Share your Private ID with anyone so they can add you, and you can add them too.
+        Create an account once and stay signed in automatically. Share your 9-digit Private ID to connect with friends.
       </p>
 
       <div class="card">
@@ -349,7 +637,7 @@
         <form id="authForm" onsubmit="window.handleAuthSubmit(event)">
           <div id="nameFieldWrap" class="field">
             <label for="authName">Full Name</label>
-            <input id="authName" class="input" type="text" placeholder="e.g. Nur islam" />
+            <input id="authName" class="input" type="text" placeholder="name" />
           </div>
           <div class="field">
             <label for="authEmail">Email</label>
@@ -374,7 +662,17 @@
 
       <!-- CHATS VIEW -->
       <div id="view-chats" class="view-container">
-        <input id="chatSearch" class="search-box" type="text" placeholder="Search name or Private ID..." oninput="window.renderChats()" />
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input
+            id="chatSearch"
+            class="search-box"
+            type="text"
+            placeholder="Search friend or Private ID..."
+            oninput="window.renderChats()"
+          />
+          <button class="search-clear" type="button" title="Clear" onclick="window.clearSearch()">✕</button>
+        </div>
         <div id="chatList" class="chat-list"></div>
       </div>
 
@@ -383,7 +681,7 @@
         <div class="card" style="margin-bottom: 16px;">
           <h3 style="font-size: 15px; margin-bottom: 4px;">Add Friend by Private ID</h3>
           <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
-            Enter another user's 9-digit Private ID. Once added, both of you will appear in each other's app automatically.
+            Enter a 9-digit Private ID. Both users will appear in each other's list automatically.
           </p>
           <form onsubmit="window.handleAddContact(event)">
             <div class="field">
@@ -395,7 +693,7 @@
           </form>
         </div>
 
-        <h4 style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Connected Friends (Mutual)</h4>
+        <h4 style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">Connected Friends</h4>
         <div id="contactList" class="chat-list"></div>
       </div>
 
@@ -412,8 +710,10 @@
             <div id="profilePrivateId" class="value">000 000 000</div>
           </div>
 
-          <button class="btn btn-outline btn-sm" type="button" onclick="window.copyMyId()">📋 Copy Private ID</button>
-          <button class="btn btn-outline btn-sm" type="button" onclick="window.toggleProfileEdit(true)">✏️ Edit Profile</button>
+          <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.copyMyId()">📋 Copy ID</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.toggleProfileEdit(true)">✏️ Edit Profile & Photo</button>
+          </div>
 
           <form id="profileEditForm" class="hidden" style="margin-top: 16px; text-align: left;" onsubmit="window.saveProfileEdit(event)">
             <div class="field">
@@ -424,8 +724,16 @@
               <label for="editBio">Bio</label>
               <textarea id="editBio" class="textarea" rows="2"></textarea>
             </div>
+            <div class="field">
+              <label for="editPhotoFile">Upload Profile Photo (From Device)</label>
+              <input id="editPhotoFile" class="input" type="file" accept="image/*" onchange="window.handlePhotoFile(event)" />
+            </div>
+            <div class="field">
+              <label for="editPhotoUrl">Or Photo Image URL</label>
+              <input id="editPhotoUrl" class="input" type="text" placeholder="https://..." />
+            </div>
             <div style="display: flex; gap: 8px;">
-              <button class="btn btn-primary btn-sm" type="submit">Save</button>
+              <button class="btn btn-primary btn-sm" type="submit">Save Profile</button>
               <button class="btn btn-outline btn-sm" type="button" onclick="window.toggleProfileEdit(false)">Cancel</button>
             </div>
           </form>
@@ -435,9 +743,23 @@
       <!-- SETTINGS VIEW -->
       <div id="view-settings" class="view-container hidden">
         <div class="card" style="margin-bottom: 14px;">
-          <h3 style="font-size: 15px; margin-bottom: 6px;">Cloud Firestore Status</h3>
-          <p style="font-size: 12px; color: var(--success); font-weight: 600;">● Connected to nur-messenger-4a1f2</p>
+          <h3 style="font-size: 15px; margin-bottom: 6px;">Active Status & Sound</h3>
+          <div class="setting-row">
+            <span>Show Active Status (Online)</span>
+            <input id="setActiveStatus" type="checkbox" checked onchange="window.toggleActiveStatus(this.checked)" />
+          </div>
+          <div class="setting-row">
+            <span>Bubble Notification Sound</span>
+            <input id="setBubbleSound" type="checkbox" checked onchange="window.toggleBubbleSound(this.checked)" />
+          </div>
         </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <h3 style="font-size: 15px; margin-bottom: 2px;">Choose Theme (7 Themes)</h3>
+          <p style="font-size: 12px; color: var(--muted);">Tap any theme to apply immediately.</p>
+          <div id="themeGrid" class="theme-grid"></div>
+        </div>
+
         <button class="btn btn-outline" style="width: 100%; color: var(--danger);" type="button" onclick="window.logoutUser()">
           Log out
         </button>
@@ -448,7 +770,10 @@
         <div class="conv-header">
           <div class="conv-left">
             <button class="icon-btn" type="button" onclick="window.closeConversation()">←</button>
-            <div id="convAvatar" class="avatar" style="width: 38px; height: 38px; font-size: 13px;">U</div>
+            <div class="avatar-wrap">
+              <div id="convAvatar" class="avatar" style="width: 40px; height: 40px; font-size: 13px;">U</div>
+              <span id="convOnlineDot" class="online-dot hidden"></span>
+            </div>
             <div style="min-width: 0;">
               <div id="convTitle" class="row-name">User</div>
               <div id="convSubtitle" class="row-sub">ID: --- --- ---</div>
@@ -467,8 +792,23 @@
 
         <div id="messagesArea" class="messages-area"></div>
 
+        <div id="replyBar" class="reply-bar hidden">
+          <div style="min-width: 0;">
+            <div style="font-weight: 700; color: var(--primary);" id="replyToName">Replying to</div>
+            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted);" id="replyToText"></div>
+          </div>
+          <button class="btn btn-sm btn-outline" type="button" onclick="window.cancelReply()">✕</button>
+        </div>
+
         <form class="msg-form" onsubmit="window.sendMessage(event)">
-          <input id="messageInput" class="input" type="text" placeholder="Type a message..." required />
+          <input
+            id="messageInput"
+            class="input"
+            type="text"
+            placeholder="Type a message..."
+            oninput="window.handleTypingInput()"
+            required
+          />
           <button id="sendMsgBtn" class="btn btn-primary btn-sm" style="width: auto; padding: 0 16px;" type="submit">Send</button>
         </form>
       </div>
@@ -511,16 +851,128 @@
       measurementId: "G-8ZPNXQRQD7"
     };
 
+    const THEMES = [
+      { id: "default", name: "Classic Blue", color: "#2563eb" },
+      { id: "ocean", name: "Ocean Sky", color: "#0284c7" },
+      { id: "emerald", name: "Emerald Mint", color: "#059669" },
+      { id: "purple", name: "Royal Purple", color: "#7c3aed" },
+      { id: "coral", name: "Sunset Coral", color: "#ea580c" },
+      { id: "rose", name: "Rose Blossom", color: "#e11d48" },
+      { id: "midnight", name: "Midnight Dark", color: "#3b82f6" }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const SESSION_KEY = "lifeline_firestore_user_v1";
+    const PREFS_KEY = "lifeline_prefs_v1";
+
     let authMode = "create";
     let currentUser = null;
     let contactsList = [];
+    let peerProfilesMap = {};
     let activePeer = null;
+    let replyTarget = null;
+    let currentMessagesCache = [];
+    let knownIncomingIds = new Set();
+    let initialSnapshotLoaded = false;
+    let typingTimeout = null;
+    let pendingPhotoDataUrl = "";
+
     let unsubContacts = null;
     let unsubMessages = null;
+    let peerProfileUnsubs = {};
+
+    let prefs = loadPrefs();
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        return raw
+          ? { activeStatus: true, bubbleSound: true, theme: "default", ...JSON.parse(raw) }
+          : { activeStatus: true, bubbleSound: true, theme: "default" };
+      } catch {
+        return { activeStatus: true, bubbleSound: true, theme: "default" };
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    }
+
+    function applyTheme(themeId) {
+      prefs.theme = themeId || "default";
+      savePrefs();
+      if (prefs.theme === "default") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+      }
+      renderThemeGrid();
+    }
+
+    function renderThemeGrid() {
+      const grid = document.getElementById("themeGrid");
+      if (!grid) return;
+      grid.innerHTML = THEMES.map(
+        (t) => `
+          <button
+            type="button"
+            class="theme-chip ${prefs.theme === t.id ? "active" : ""}"
+            onclick="window.selectTheme('${t.id}')"
+          >
+            <span class="swatch" style="background:${t.color}"></span>
+            <span>${t.name}</span>
+          </button>
+        `
+      ).join("");
+    }
+
+    window.selectTheme = function (themeId) {
+      applyTheme(themeId);
+    };
+
+    window.toggleActiveStatus = async function (enabled) {
+      prefs.activeStatus = Boolean(enabled);
+      savePrefs();
+      if (currentUser) {
+        await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+          isActive: prefs.activeStatus
+        }).catch(() => {});
+      }
+      if (activePeer) updateConversationHeaderStatus();
+    };
+
+    window.toggleBubbleSound = function (enabled) {
+      prefs.bubbleSound = Boolean(enabled);
+      savePrefs();
+    };
+
+    // Soft Bubble Pop sound via Web Audio API
+    function playBubbleSound() {
+      if (!prefs.bubbleSound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.09);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch {
+        // ignore audio block
+      }
+    }
 
     function cleanDigits(raw) {
       return String(raw || "").replace(/\D/g, "").slice(0, 9);
@@ -552,6 +1004,15 @@
         .replace(/"/g, "&quot;");
     }
 
+    function setAvatarContent(el, name, photoUrl) {
+      if (!el) return;
+      if (photoUrl) {
+        el.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name)}" />`;
+      } else {
+        el.textContent = getInitials(name);
+      }
+    }
+
     window.switchAuthTab = function (mode) {
       authMode = mode;
       const isCreate = mode === "create";
@@ -578,7 +1039,6 @@
       try {
         if (authMode === "create") {
           if (!name) throw new Error("Please enter your full name.");
-
           const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
           const existingSnap = await getDocs(emailQ);
           if (!existingSnap.empty) {
@@ -594,7 +1054,7 @@
               break;
             }
           }
-          if (!idDigits) throw new Error("Could not generate unique Private ID. Try again.");
+          if (!idDigits) throw new Error("Could not generate unique Private ID.");
 
           const userObj = {
             privateIdDigits: idDigits,
@@ -602,7 +1062,10 @@
             name,
             email,
             password,
-            bio: ""
+            bio: "",
+            photoUrl: "",
+            isActive: prefs.activeStatus,
+            typingTo: ""
           };
 
           await setDoc(doc(db, "lifeline_users", idDigits), userObj);
@@ -611,19 +1074,22 @@
           const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
           const snap = await getDocs(emailQ);
           if (snap.empty) {
-            throw new Error("No account found with this email. Please Create account first.");
+            throw new Error("No account found with this email.");
           }
           const found = snap.docs[0].data();
           if (found.password !== password) {
             throw new Error("Wrong password.");
           }
           currentUser = found;
+          await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+            isActive: prefs.activeStatus
+          }).catch(() => {});
         }
 
         localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
         startApp();
       } catch (err) {
-        errEl.textContent = err.message || "Firestore connection error. Check Firestore Rules.";
+        errEl.textContent = err.message || "Connection error.";
         errEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -635,13 +1101,24 @@
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("topbarPrivateId").textContent = `ID: ${currentUser.privateId}`;
+      document.getElementById("setActiveStatus").checked = Boolean(prefs.activeStatus);
+      document.getElementById("setBubbleSound").checked = Boolean(prefs.bubbleSound);
+      renderThemeGrid();
       window.switchTab("chats");
       subscribeToContacts();
     }
 
-    window.logoutUser = function () {
+    window.logoutUser = async function () {
+      if (currentUser) {
+        await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+          isActive: false,
+          typingTo: ""
+        }).catch(() => {});
+      }
       if (unsubContacts) unsubContacts();
       if (unsubMessages) unsubMessages();
+      Object.values(peerProfileUnsubs).forEach((fn) => fn && fn());
+      peerProfileUnsubs = {};
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       contactsList = [];
@@ -650,6 +1127,19 @@
       document.getElementById("authScreen").classList.remove("hidden");
     };
 
+    function subscribeToPeerProfile(peerDigits) {
+      if (peerProfileUnsubs[peerDigits]) return;
+      peerProfileUnsubs[peerDigits] = onSnapshot(doc(db, "lifeline_users", peerDigits), (snap) => {
+        if (!snap.exists()) return;
+        peerProfilesMap[peerDigits] = snap.data();
+        window.renderChats();
+        renderContacts();
+        if (activePeer && activePeer.privateIdDigits === peerDigits) {
+          updateConversationHeaderStatus();
+        }
+      });
+    }
+
     function subscribeToContacts() {
       if (!currentUser) return;
       if (unsubContacts) unsubContacts();
@@ -657,6 +1147,7 @@
       const myContactsCol = collection(db, "lifeline_users", currentUser.privateIdDigits, "contacts");
       unsubContacts = onSnapshot(myContactsCol, (snapshot) => {
         contactsList = snapshot.docs.map((d) => d.data());
+        contactsList.forEach((c) => subscribeToPeerProfile(c.privateIdDigits));
         window.renderChats();
         renderContacts();
       });
@@ -670,31 +1161,57 @@
         document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
       });
       if (tab === "profile") renderProfile();
+      if (tab === "settings") renderThemeGrid();
+    };
+
+    window.clearSearch = function () {
+      document.getElementById("chatSearch").value = "";
+      window.renderChats();
     };
 
     window.renderChats = function () {
       const q = (document.getElementById("chatSearch").value || "").toLowerCase().trim();
-      const filtered = contactsList.filter(
-        (c) => !q || (c.name || "").toLowerCase().includes(q) || (c.privateId || "").includes(q)
-      );
+      const filtered = contactsList.filter((c) => {
+        const prof = peerProfilesMap[c.privateIdDigits] || {};
+        const name = (prof.name || c.name || "").toLowerCase();
+        const pid = (c.privateId || "").toLowerCase();
+        return !q || name.includes(q) || pid.includes(q);
+      });
+
       const container = document.getElementById("chatList");
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state">No friends connected yet. Share your Private ID <b>${escapeHtml(currentUser?.privateId || "")}</b> or add a friend in <b>Contacts</b>.</div>`;
         return;
       }
+
       container.innerHTML = filtered
-        .map(
-          (c) => `
+        .map((c) => {
+          const prof = peerProfilesMap[c.privateIdDigits] || {};
+          const displayName = prof.name || c.name;
+          const photoUrl = prof.photoUrl || "";
+          const isOnline = Boolean(prof.isActive);
+          const isTypingHere = prof.typingTo === currentUser.privateIdDigits;
+
+          return `
             <div class="chat-row" onclick="window.openConversation('${c.privateIdDigits}')">
-              <div class="avatar">${getInitials(c.name)}</div>
+              <div class="avatar-wrap">
+                <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
+                ${isOnline ? '<span class="online-dot" title="Active"></span>' : ""}
+              </div>
               <div class="row-main">
-                <div class="row-name">${escapeHtml(c.name)}</div>
-                <div class="row-sub">Private ID: ${escapeHtml(c.privateId)}</div>
+                <div class="row-name">${escapeHtml(displayName)}</div>
+                <div class="row-sub">
+                  ${
+                    isTypingHere
+                      ? '<span class="typing-label">typing...</span>'
+                      : `Private ID: ${escapeHtml(c.privateId)}`
+                  }
+                </div>
               </div>
               <span style="font-size:12px;color:var(--primary);font-weight:700;">Chat →</span>
             </div>
-          `
-        )
+          `;
+        })
         .join("");
     };
 
@@ -725,7 +1242,7 @@
         const targetSnap = await getDoc(doc(db, "lifeline_users", targetDigits));
         if (!targetSnap.exists()) {
           fb.className = "error-text";
-          fb.textContent = "No user found with this Private ID. Ask them to create an account first.";
+          fb.textContent = "No user found with this Private ID.";
           fb.classList.remove("hidden");
           return;
         }
@@ -733,7 +1250,6 @@
         const targetUser = targetSnap.data();
         const myDigits = currentUser.privateIdDigits;
 
-        // ১) আপনার কন্ট্যাক্টে বন্ধুকে যুক্ত করা
         await setDoc(doc(db, "lifeline_users", myDigits, "contacts", targetDigits), {
           privateIdDigits: targetDigits,
           privateId: targetUser.privateId,
@@ -741,7 +1257,6 @@
           addedAt: Date.now()
         });
 
-        // ২) বন্ধুর অ্যাপেও আপনাকে (আপনার Private ID ও নাম) অটোমেটিক যুক্ত করা
         await setDoc(doc(db, "lifeline_users", targetDigits, "contacts", myDigits), {
           privateIdDigits: myDigits,
           privateId: currentUser.privateId,
@@ -769,32 +1284,58 @@
         container.innerHTML = `<div class="empty-state">No connected friends yet.</div>`;
         return;
       }
+
       container.innerHTML = contactsList
-        .map(
-          (c) => `
+        .map((c) => {
+          const prof = peerProfilesMap[c.privateIdDigits] || {};
+          const displayName = prof.name || c.name;
+          const photoUrl = prof.photoUrl || "";
+          return `
             <div class="chat-row">
-              <div class="avatar">${getInitials(c.name)}</div>
+              <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
               <div class="row-main">
-                <div class="row-name">${escapeHtml(c.name)}</div>
+                <div class="row-name">${escapeHtml(displayName)}</div>
                 <div class="row-sub">ID: ${escapeHtml(c.privateId)}</div>
               </div>
               <button class="btn btn-outline btn-sm" type="button" onclick="window.openConversation('${c.privateIdDigits}')">Chat</button>
             </div>
-          `
-        )
+          `;
+        })
         .join("");
     }
 
+    function updateConversationHeaderStatus() {
+      if (!activePeer) return;
+      const prof = peerProfilesMap[activePeer.privateIdDigits] || {};
+      const displayName = prof.name || activePeer.name;
+      const photoUrl = prof.photoUrl || "";
+      const isOnline = Boolean(prof.isActive);
+      const isTypingHere = prof.typingTo === currentUser.privateIdDigits;
+
+      setAvatarContent(document.getElementById("convAvatar"), displayName, photoUrl);
+      document.getElementById("convTitle").textContent = displayName;
+      document.getElementById("convOnlineDot").classList.toggle("hidden", !isOnline);
+
+      if (isTypingHere) {
+        document.getElementById("convSubtitle").innerHTML = `<span class="typing-label">typing...</span>`;
+      } else if (isOnline) {
+        document.getElementById("convSubtitle").textContent = `Active now • ID: ${activePeer.privateId}`;
+      } else {
+        document.getElementById("convSubtitle").textContent = `ID: ${activePeer.privateId}`;
+      }
+    }
+
     window.openConversation = function (peerDigits) {
-      activePeer = contactsList.find((c) => c.privateIdDigits === peerDigits) || {
+      const contact = contactsList.find((c) => c.privateIdDigits === peerDigits) || {
         privateIdDigits: peerDigits,
         privateId: formatPrivateId(peerDigits),
         name: formatPrivateId(peerDigits)
       };
+      activePeer = contact;
+      subscribeToPeerProfile(peerDigits);
+      updateConversationHeaderStatus();
 
-      document.getElementById("convAvatar").textContent = getInitials(activePeer.name);
-      document.getElementById("convTitle").textContent = activePeer.name;
-      document.getElementById("convSubtitle").textContent = `Private ID: ${activePeer.privateId}`;
+      window.cancelReply();
       document.getElementById("callBanner").classList.add("hidden");
       document.getElementById("conversationView").classList.remove("hidden");
 
@@ -805,31 +1346,110 @@
         orderBy("createdAt", "asc")
       );
 
-      unsubMessages = onSnapshot(msgsQuery, (snap) => {
-        const area = document.getElementById("messagesArea");
-        if (snap.empty) {
-          area.innerHTML = `<div class="empty-state">No messages yet. Say hello to ${escapeHtml(activePeer.name)}!</div>`;
-          return;
+      knownIncomingIds = new Set();
+      initialSnapshotLoaded = false;
+
+      unsubMessages = onSnapshot(msgsQuery, async (snap) => {
+        currentMessagesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        let playedSound = false;
+        for (const m of currentMessagesCache) {
+          const isIncoming = m.senderDigits !== currentUser.privateIdDigits;
+          if (isIncoming) {
+            if (initialSnapshotLoaded && !knownIncomingIds.has(m.id)) {
+              playedSound = true;
+            }
+            knownIncomingIds.add(m.id);
+
+            // Mark incoming message as seen when conversation is open
+            if (!m.seen) {
+              updateDoc(doc(db, "lifeline_rooms", room, "messages", m.id), {
+                seen: true
+              }).catch(() => {});
+            }
+          }
         }
-        area.innerHTML = snap.docs
-          .map((d) => {
-            const m = d.data();
-            const isMe = m.senderDigits === currentUser.privateIdDigits;
-            return `
-              <div class="bubble ${isMe ? "me" : "them"}">
-                <div>${escapeHtml(m.text)}</div>
-                <div class="bubble-time">${escapeHtml(m.time || "")}</div>
-              </div>
-            `;
-          })
-          .join("");
-        area.scrollTop = area.scrollHeight;
+
+        if (playedSound) playBubbleSound();
+        initialSnapshotLoaded = true;
+        renderMessages();
       });
     };
 
+    function renderMessages() {
+      const area = document.getElementById("messagesArea");
+      if (!currentMessagesCache.length) {
+        area.innerHTML = `<div class="empty-state">No messages yet. Say hello to ${escapeHtml(activePeer?.name || "")}!</div>`;
+        return;
+      }
+
+      area.innerHTML = currentMessagesCache
+        .map((m) => {
+          const isMe = m.senderDigits === currentUser.privateIdDigits;
+          const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
+          const replyHtml = m.replyTo
+            ? `<div class="quoted-box"><b>${escapeHtml(m.replyTo.senderName || "Reply")}:</b> ${escapeHtml(m.replyTo.text || "")}</div>`
+            : "";
+
+          return `
+            <div class="msg-row ${isMe ? "me" : "them"}">
+              ${isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
+              <div class="bubble ${isMe ? "me" : "them"}">
+                ${replyHtml}
+                <div>${escapeHtml(m.text)}</div>
+                <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
+              </div>
+              ${!isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      area.scrollTop = area.scrollHeight;
+    }
+
+    window.setReply = function (msgId) {
+      const found = currentMessagesCache.find((x) => x.id === msgId);
+      if (!found) return;
+      replyTarget = {
+        id: found.id,
+        text: found.text,
+        senderName: found.senderName || (found.senderDigits === currentUser.privateIdDigits ? "You" : activePeer?.name || "User")
+      };
+      document.getElementById("replyToName").textContent = `Replying to ${replyTarget.senderName}`;
+      document.getElementById("replyToText").textContent = replyTarget.text;
+      document.getElementById("replyBar").classList.remove("hidden");
+      document.getElementById("messageInput").focus();
+    };
+
+    window.cancelReply = function () {
+      replyTarget = null;
+      document.getElementById("replyBar").classList.add("hidden");
+    };
+
+    window.handleTypingInput = function () {
+      if (!currentUser || !activePeer) return;
+      updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+        typingTo: activePeer.privateIdDigits
+      }).catch(() => {});
+
+      if (typingTimeout) clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+          typingTo: ""
+        }).catch(() => {});
+      }, 1500);
+    };
+
     window.closeConversation = function () {
+      if (currentUser) {
+        updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+          typingTo: ""
+        }).catch(() => {});
+      }
       if (unsubMessages) unsubMessages();
       activePeer = null;
+      window.cancelReply();
       document.getElementById("conversationView").classList.add("hidden");
     };
 
@@ -841,13 +1461,22 @@
 
       const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const attachedReply = replyTarget ? { ...replyTarget } : null;
+
       input.value = "";
+      window.cancelReply();
+
+      await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+        typingTo: ""
+      }).catch(() => {});
 
       await addDoc(collection(db, "lifeline_rooms", room, "messages"), {
         senderDigits: currentUser.privateIdDigits,
         senderName: currentUser.name,
         text,
         time,
+        seen: false,
+        replyTo: attachedReply,
         createdAt: Date.now(),
         serverTs: serverTimestamp()
       });
@@ -865,7 +1494,7 @@
 
     function renderProfile() {
       if (!currentUser) return;
-      document.getElementById("profileAvatar").textContent = getInitials(currentUser.name);
+      setAvatarContent(document.getElementById("profileAvatar"), currentUser.name, currentUser.photoUrl);
       document.getElementById("profileName").textContent = currentUser.name;
       document.getElementById("profileBio").textContent = currentUser.bio || "";
       document.getElementById("profileEmail").textContent = currentUser.email;
@@ -875,10 +1504,41 @@
     window.toggleProfileEdit = function (show) {
       const form = document.getElementById("profileEditForm");
       form.classList.toggle("hidden", !show);
+      pendingPhotoDataUrl = "";
       if (show && currentUser) {
         document.getElementById("editName").value = currentUser.name || "";
         document.getElementById("editBio").value = currentUser.bio || "";
+        document.getElementById("editPhotoUrl").value = currentUser.photoUrl || "";
+        document.getElementById("editPhotoFile").value = "";
       }
+    };
+
+    window.handlePhotoFile = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxDim = 240;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("editPhotoUrl").value = pendingPhotoDataUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     };
 
     window.saveProfileEdit = async function (e) {
@@ -886,14 +1546,17 @@
       if (!currentUser) return;
       const newName = document.getElementById("editName").value.trim() || currentUser.name;
       const newBio = document.getElementById("editBio").value.trim();
+      const newPhoto = (pendingPhotoDataUrl || document.getElementById("editPhotoUrl").value.trim()) || "";
 
       await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
         name: newName,
-        bio: newBio
+        bio: newBio,
+        photoUrl: newPhoto
       });
 
       currentUser.name = newName;
       currentUser.bio = newBio;
+      currentUser.photoUrl = newPhoto;
       localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
       window.toggleProfileEdit(false);
       renderProfile();
@@ -905,12 +1568,18 @@
       alert(`Copied Private ID: ${currentUser.privateId}`);
     };
 
-    // Restore session if already logged in
+    // Init theme & auto-login session
+    applyTheme(prefs.theme);
     try {
       const saved = localStorage.getItem(SESSION_KEY);
       if (saved) {
         currentUser = JSON.parse(saved);
-        if (currentUser?.privateIdDigits) startApp();
+        if (currentUser?.privateIdDigits) {
+          updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
+            isActive: prefs.activeStatus
+          }).catch(() => {});
+          startApp();
+        }
       }
     } catch {
       // ignore
