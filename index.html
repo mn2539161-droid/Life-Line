@@ -19,7 +19,6 @@
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
 
-    /* 7 Themes */
     [data-theme="ocean"] {
       --bg: #f0f9ff; --card: #ffffff; --text: #0f172a; --muted: #475569;
       --primary: #0284c7; --primary-hover: #0369a1; --primary-soft: #e0f2fe; --border: #bae6fd;
@@ -50,9 +49,8 @@
       --primary: #4f46e5; --primary-hover: #4338ca; --primary-soft: #e0e7ff; --border: #c7d2fe;
     }
 
-    /* Animations */
     @keyframes popIn {
-      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      0% { opacity: 0; transform: translateY(5px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes pulseDot {
@@ -60,7 +58,7 @@
       50% { transform: scale(1.25); opacity: 0.65; }
     }
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -69,7 +67,6 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.18s ease;
     }
 
     body {
@@ -79,6 +76,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      transition: background-color 0.2s ease, color 0.18s ease;
     }
 
     .app-shell {
@@ -113,7 +111,7 @@
       justify-content: center;
       gap: 18px;
       background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card) 55%);
-      animation: slideUp 0.3s ease;
+      animation: slideUp 0.25s ease;
     }
 
     .brand-badge {
@@ -135,7 +133,6 @@
       border-radius: 18px;
       padding: 16px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      animation: slideUp 0.25s ease;
     }
 
     .tabs {
@@ -215,12 +212,13 @@
     .main-app { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
     .topbar {
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--card);
+      flex-shrink: 0;
     }
 
     .topbar-title { font-size: 18px; font-weight: 800; }
@@ -243,10 +241,102 @@
       background: var(--bg);
     }
 
-    /* Styled Search Bar */
+    /* Stories Strip */
+    .stories-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 68px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .story-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--primary), #ec4899);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-ring.add-ring {
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary);
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    .story-inner img, .story-inner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-plus {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--card);
+    }
+
+    .story-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .story-ttl {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Search Bar */
     .search-wrapper {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
     }
@@ -256,7 +346,7 @@
       left: 13px;
       font-size: 14px;
       pointer-events: none;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .search-box {
@@ -265,7 +355,7 @@
       background: var(--card);
       color: var(--text);
       border-radius: 16px;
-      padding: 11px 36px 11px 38px;
+      padding: 10px 36px 10px 38px;
       font-size: 14px;
       outline: none;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
@@ -302,13 +392,9 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      animation: popIn 0.22s ease;
     }
 
-    .chat-row:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
+    .chat-row:hover { border-color: var(--primary); }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
 
@@ -376,6 +462,7 @@
       font-style: italic;
     }
 
+    /* Conversation View */
     .conversation-view {
       position: absolute;
       inset: 0;
@@ -383,17 +470,46 @@
       display: flex;
       flex-direction: column;
       z-index: 20;
-      animation: slideUp 0.2s ease;
     }
 
     .conv-header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .live-presence-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .presence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .presence-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .presence-dot.active {
+      background: var(--success);
+      animation: pulseDot 1.8s infinite;
     }
 
     .conv-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -411,7 +527,44 @@
       cursor: pointer;
       font-size: 14px;
       font-weight: 700;
+      flex-shrink: 0;
     }
+
+    /* Smooth Gallery & Messenger-style Send Icon Buttons */
+    .gallery-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+    .gallery-btn:hover { background: var(--border); }
+    .gallery-btn:active { transform: scale(0.92); }
+
+    .send-arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+    .send-arrow-btn:hover { background: var(--primary-hover); }
+    .send-arrow-btn:active { transform: scale(0.9); }
 
     .call-banner {
       background: var(--primary);
@@ -422,21 +575,27 @@
       justify-content: space-between;
       font-size: 13px;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .messages-area {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      overflow-anchor: none;
     }
 
     .msg-row {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .msg-row.new-anim {
       animation: popIn 0.2s ease;
     }
 
@@ -482,6 +641,17 @@
       border-bottom-left-radius: 4px;
     }
 
+    .bubble-img {
+      width: 100%;
+      max-width: 230px;
+      max-height: 250px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
     .quoted-box {
       font-size: 11px;
       padding: 6px 8px;
@@ -494,14 +664,14 @@
 
     .bubble-meta {
       font-size: 10px;
-      opacity: 0.8;
+      opacity: 0.82;
       margin-top: 4px;
       display: flex;
       justify-content: flex-end;
       gap: 4px;
     }
 
-    .reply-bar {
+    .attach-preview-bar, .reply-bar {
       background: var(--primary-soft);
       border-top: 1px solid var(--border);
       padding: 8px 12px;
@@ -510,18 +680,83 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 12px;
-      animation: slideUp 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .attach-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     .msg-form {
       background: var(--card);
       border-top: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
+      align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .msg-form .input { flex: 1; margin: 0; border-radius: 14px; }
+    .msg-form .input { flex: 1; margin: 0; border-radius: 18px; }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.96);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .modal-top {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .story-media-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .story-media-stage video,
+    .story-media-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .seen-panel {
+      background: #111827;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .seen-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+    .seen-user-row:last-child { border-bottom: none; }
 
     .profile-box {
       text-align: center;
@@ -529,7 +764,6 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px 16px;
-      animation: popIn 0.25s ease;
     }
 
     .id-box {
@@ -553,7 +787,6 @@
       font-size: 13px;
       gap: 10px;
     }
-
     .setting-row:last-child { border-bottom: none; }
 
     .theme-grid {
@@ -597,6 +830,7 @@
       border-top: 1px solid var(--border);
       background: var(--card);
       padding: 6px 4px;
+      flex-shrink: 0;
     }
 
     .nav-btn {
@@ -637,7 +871,7 @@
         <form id="authForm" onsubmit="window.handleAuthSubmit(event)">
           <div id="nameFieldWrap" class="field">
             <label for="authName">Full Name</label>
-            <input id="authName" class="input" type="text" placeholder="name" />
+            <input id="authName" class="input" type="text" placeholder="e.g. Nur islam" />
           </div>
           <div class="field">
             <label for="authEmail">Email</label>
@@ -662,6 +896,9 @@
 
       <!-- CHATS VIEW -->
       <div id="view-chats" class="view-container">
+        <div id="storiesStrip" class="stories-strip"></div>
+        <input id="storyMediaInput" type="file" accept="video/mp4,video/webm,video/*,image/*" class="hidden" onchange="window.handleStoryFile(event)" />
+
         <div class="search-wrapper">
           <span class="search-icon">🔍</span>
           <input
@@ -771,7 +1008,7 @@
           <div class="conv-left">
             <button class="icon-btn" type="button" onclick="window.closeConversation()">←</button>
             <div class="avatar-wrap">
-              <div id="convAvatar" class="avatar" style="width: 40px; height: 40px; font-size: 13px;">U</div>
+              <div id="convAvatar" class="avatar" style="width: 38px; height: 38px; font-size: 13px;">U</div>
               <span id="convOnlineDot" class="online-dot hidden"></span>
             </div>
             <div style="min-width: 0;">
@@ -783,6 +1020,14 @@
             <button class="icon-btn" type="button" onclick="window.startCall('Voice')">📞</button>
             <button class="icon-btn" type="button" onclick="window.startCall('Video')">🎥</button>
           </div>
+        </div>
+
+        <div id="livePresenceBar" class="live-presence-bar">
+          <span class="presence-pill">
+            <span id="barStatusDot" class="presence-dot"></span>
+            <span id="barStatusText">Offline</span>
+          </span>
+          <span id="barTypingText" class="typing-label hidden">typing...</span>
         </div>
 
         <div id="callBanner" class="call-banner hidden">
@@ -800,17 +1045,63 @@
           <button class="btn btn-sm btn-outline" type="button" onclick="window.cancelReply()">✕</button>
         </div>
 
+        <div id="attachPreviewBar" class="attach-preview-bar hidden">
+          <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <img id="attachThumb" class="attach-thumb" alt="Selected photo" />
+            <span style="font-weight: 600; color: var(--primary);">Photo ready to send</span>
+          </div>
+          <button class="btn btn-sm btn-outline" type="button" onclick="window.clearAttachedPhoto()">✕</button>
+        </div>
+
         <form class="msg-form" onsubmit="window.sendMessage(event)">
+          <input id="chatGalleryInput" type="file" accept="image/*" class="hidden" onchange="window.handleChatPhotoSelect(event)" />
+          <button class="gallery-btn" type="button" title="Gallery" onclick="document.getElementById('chatGalleryInput').click()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
           <input
             id="messageInput"
             class="input"
             type="text"
             placeholder="Type a message..."
             oninput="window.handleTypingInput()"
-            required
           />
-          <button id="sendMsgBtn" class="btn btn-primary btn-sm" style="width: auto; padding: 0 16px;" type="submit">Send</button>
+          <button id="sendMsgBtn" class="send-arrow-btn" type="submit" title="Send">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.4 20.4l17.45-7.48c.81-.35.81-1.49 0-1.84L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+            </svg>
+          </button>
         </form>
+      </div>
+
+      <!-- STORY VIEWER MODAL -->
+      <div id="storyModal" class="modal-overlay hidden">
+        <div class="modal-top">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div id="storyAuthorAvatar" class="avatar" style="width: 34px; height: 34px; font-size: 12px;">U</div>
+            <div>
+              <div id="storyAuthorName" style="font-size: 14px; font-weight: 700;">Story</div>
+              <div id="storyTimeText" style="font-size: 11px; opacity: 0.75;">Expires in 12h</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button id="addNewStoryBtn" class="btn btn-sm btn-outline hidden" style="color:#fff;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);" type="button" onclick="document.getElementById('storyMediaInput').click()">+ New</button>
+            <button id="deleteMyStoryBtn" class="btn btn-sm btn-outline hidden" style="color:#fca5a5;border-color:rgba(255,255,255,0.2);" type="button" onclick="window.deleteMyStory()">Delete</button>
+            <button class="icon-btn" type="button" onclick="window.closeStoryModal()">✕</button>
+          </div>
+        </div>
+
+        <div id="storyMediaStage" class="story-media-stage"></div>
+
+        <div id="storySeenPanel" class="seen-panel hidden">
+          <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #93c5fd;">
+            👁️ Seen by (<span id="seenCountText">0</span>) • Auto-deletes after 12h
+          </div>
+          <div id="seenUsersList"></div>
+        </div>
       </div>
 
       <!-- BOTTOM NAV -->
@@ -831,6 +1122,7 @@
       getDoc,
       setDoc,
       addDoc,
+      deleteDoc,
       updateDoc,
       collection,
       query,
@@ -850,6 +1142,9 @@
       appId: "1:454575364701:web:8fdd8626021f589cf14bb4",
       measurementId: "G-8ZPNXQRQD7"
     };
+
+    const STORY_DURATION_MS = 12 * 60 * 60 * 1000;
+    const MAX_STORY_DATA_CHARS = 880000;
 
     const THEMES = [
       { id: "default", name: "Classic Blue", color: "#2563eb" },
@@ -871,16 +1166,23 @@
     let currentUser = null;
     let contactsList = [];
     let peerProfilesMap = {};
+    let storiesMap = {};
     let activePeer = null;
+    let activeStoryOwnerDigits = null;
     let replyTarget = null;
+    let attachedPhotoDataUrl = "";
+    let pendingPhotoDataUrl = "";
+
     let currentMessagesCache = [];
+    let renderedMessageIds = new Set();
     let knownIncomingIds = new Set();
     let initialSnapshotLoaded = false;
     let typingTimeout = null;
-    let pendingPhotoDataUrl = "";
+    let storyCleanupInterval = null;
 
     let unsubContacts = null;
     let unsubMessages = null;
+    let unsubStories = null;
     let peerProfileUnsubs = {};
 
     let prefs = loadPrefs();
@@ -948,7 +1250,6 @@
       savePrefs();
     };
 
-    // Soft Bubble Pop sound via Web Audio API
     function playBubbleSound() {
       if (!prefs.bubbleSound) return;
       try {
@@ -970,7 +1271,7 @@
         osc.start();
         osc.stop(ctx.currentTime + 0.15);
       } catch {
-        // ignore audio block
+        // ignore
       }
     }
 
@@ -1106,9 +1407,17 @@
       renderThemeGrid();
       window.switchTab("chats");
       subscribeToContacts();
+      subscribeToStories();
+
+      if (storyCleanupInterval) clearInterval(storyCleanupInterval);
+      storyCleanupInterval = setInterval(() => {
+        purgeExpiredStories();
+        renderStoriesStrip();
+      }, 30000);
     }
 
     window.logoutUser = async function () {
+      if (storyCleanupInterval) clearInterval(storyCleanupInterval);
       if (currentUser) {
         await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
           isActive: false,
@@ -1117,6 +1426,7 @@
       }
       if (unsubContacts) unsubContacts();
       if (unsubMessages) unsubMessages();
+      if (unsubStories) unsubStories();
       Object.values(peerProfileUnsubs).forEach((fn) => fn && fn());
       peerProfileUnsubs = {};
       localStorage.removeItem(SESSION_KEY);
@@ -1150,8 +1460,281 @@
         contactsList.forEach((c) => subscribeToPeerProfile(c.privateIdDigits));
         window.renderChats();
         renderContacts();
+        renderStoriesStrip();
       });
     }
+
+    /* 12-Hour Auto-Delete Story System + Own Story Preview + Video Support */
+    function isStoryExpired(st) {
+      const createdAt = Number(st?.createdAt || 0);
+      if (!createdAt) return true;
+      return Date.now() - createdAt >= STORY_DURATION_MS;
+    }
+
+    function getRemainingHoursLabel(st) {
+      const remMs = Math.max(0, STORY_DURATION_MS - (Date.now() - Number(st?.createdAt || 0)));
+      const hrs = Math.floor(remMs / (60 * 60 * 1000));
+      const mins = Math.floor((remMs % (60 * 60 * 1000)) / (60 * 1000));
+      return hrs > 0 ? `${hrs}h ${mins}m left` : `${mins}m left`;
+    }
+
+    async function purgeExpiredStories() {
+      const expiredIds = Object.keys(storiesMap).filter((id) => isStoryExpired(storiesMap[id]));
+      for (const id of expiredIds) {
+        delete storiesMap[id];
+        await deleteDoc(doc(db, "lifeline_stories", id)).catch(() => {});
+        if (activeStoryOwnerDigits === id) {
+          window.closeStoryModal();
+        }
+      }
+    }
+
+    function subscribeToStories() {
+      if (!currentUser) return;
+      if (unsubStories) unsubStories();
+
+      unsubStories = onSnapshot(collection(db, "lifeline_stories"), async (snap) => {
+        const nextMap = {};
+        const expiredDocs = [];
+
+        snap.docs.forEach((d) => {
+          const data = d.data();
+          if (isStoryExpired(data)) {
+            expiredDocs.push(d.id);
+          } else {
+            nextMap[d.id] = data;
+          }
+        });
+
+        storiesMap = nextMap;
+        renderStoriesStrip();
+
+        if (activeStoryOwnerDigits && storiesMap[activeStoryOwnerDigits]) {
+          renderStoryModalContent(activeStoryOwnerDigits);
+        }
+
+        for (const docId of expiredDocs) {
+          await deleteDoc(doc(db, "lifeline_stories", docId)).catch(() => {});
+        }
+      });
+    }
+
+    function renderStoriesStrip() {
+      const strip = document.getElementById("storiesStrip");
+      if (!strip || !currentUser) return;
+
+      const myDigits = currentUser.privateIdDigits;
+      const myStory = storiesMap[myDigits] && !isStoryExpired(storiesMap[myDigits]) ? storiesMap[myDigits] : null;
+      const friendDigitsSet = new Set(contactsList.map((c) => c.privateIdDigits));
+
+      let html = `
+        <div class="story-item" onclick="${myStory ? `window.openStory('${myDigits}')` : `document.getElementById('storyMediaInput').click()`}">
+          <div class="story-ring ${myStory ? "" : "add-ring"}">
+            <div class="story-inner">
+              ${
+                myStory
+                  ? (myStory.mediaType === "video"
+                      ? `<video src="${myStory.mediaData}" muted playsinline></video>`
+                      : `<img src="${myStory.mediaData}" alt="My story" />`)
+                  : (currentUser.photoUrl
+                      ? `<img src="${escapeHtml(currentUser.photoUrl)}" alt="Me" />`
+                      : getInitials(currentUser.name))
+              }
+            </div>
+            <span class="story-plus" onclick="event.stopPropagation(); document.getElementById('storyMediaInput').click();">+</span>
+          </div>
+          <div class="story-label">${myStory ? "Your Story" : "Add Story"}</div>
+          ${myStory ? `<div class="story-ttl">${getRemainingHoursLabel(myStory)}</div>` : `<div class="story-ttl">Max 12h</div>`}
+        </div>
+      `;
+
+      Object.values(storiesMap).forEach((st) => {
+        if (st.ownerDigits === myDigits || isStoryExpired(st)) return;
+        if (!friendDigitsSet.has(st.ownerDigits)) return;
+        const prof = peerProfilesMap[st.ownerDigits] || {};
+        const name = prof.name || st.ownerName || formatPrivateId(st.ownerDigits);
+        html += `
+          <div class="story-item" onclick="window.openStory('${st.ownerDigits}')">
+            <div class="story-ring">
+              <div class="story-inner">
+                ${
+                  st.mediaType === "video"
+                    ? `<video src="${st.mediaData}" muted playsinline></video>`
+                    : `<img src="${st.mediaData}" alt="${escapeHtml(name)}" />`
+                }
+              </div>
+            </div>
+            <div class="story-label">${escapeHtml(name)}</div>
+            <div class="story-ttl">${getRemainingHoursLabel(st)}</div>
+          </div>
+        `;
+      });
+
+      strip.innerHTML = html;
+    }
+
+    function compressStoryImage(dataUrl, callback) {
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement("canvas");
+        const maxDim = 540;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+        } else {
+          if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL("image/jpeg", 0.68));
+      };
+      img.src = dataUrl;
+    }
+
+    window.handleStoryFile = function (event) {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file || !currentUser) return;
+
+      const isVideo = file.type.startsWith("video/");
+      if (isVideo && file.size > 650 * 1024) {
+        alert("ভিডিও ফাইলটি বড় হয়ে গেছে (Firestore 1MB সীমা)। অনুগ্রহ করে ২–৪ সেকেন্ডের খুব ছোট/হালকা ভিডিও অথবা ছবি সিলেক্ট করুন।");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function (ev) {
+        const rawData = ev.target.result;
+        const saveStoryPayload = async (finalData) => {
+          if (!finalData || finalData.length > MAX_STORY_DATA_CHARS) {
+            alert("ফাইল সাইজ ডাটাবেস সীমা ছাড়িয়ে গেছে। দয়া করে ছোট ভিডিও বা ছবি দিন।");
+            return;
+          }
+          const now = Date.now();
+          const storyPayload = {
+            ownerDigits: currentUser.privateIdDigits,
+            ownerName: currentUser.name,
+            ownerPhoto: currentUser.photoUrl || "",
+            mediaType: isVideo ? "video" : "image",
+            mediaData: finalData,
+            createdAt: now,
+            expiresAt: now + STORY_DURATION_MS,
+            seenBy: {}
+          };
+
+          await setDoc(doc(db, "lifeline_stories", currentUser.privateIdDigits), storyPayload);
+          storiesMap[currentUser.privateIdDigits] = storyPayload;
+          renderStoriesStrip();
+          window.openStory(currentUser.privateIdDigits);
+        };
+
+        if (isVideo) {
+          await saveStoryPayload(rawData);
+        } else {
+          compressStoryImage(rawData, saveStoryPayload);
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.openStory = async function (ownerDigits) {
+      const story = storiesMap[ownerDigits];
+      if (!story || !currentUser) return;
+
+      if (isStoryExpired(story)) {
+        await deleteDoc(doc(db, "lifeline_stories", ownerDigits)).catch(() => {});
+        renderStoriesStrip();
+        return;
+      }
+
+      activeStoryOwnerDigits = ownerDigits;
+
+      if (ownerDigits !== currentUser.privateIdDigits) {
+        await updateDoc(doc(db, "lifeline_stories", ownerDigits), {
+          [`seenBy.${currentUser.privateIdDigits}`]: {
+            privateIdDigits: currentUser.privateIdDigits,
+            name: currentUser.name,
+            photoUrl: currentUser.photoUrl || "",
+            seenAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          }
+        }).catch(() => {});
+      }
+
+      renderStoryModalContent(ownerDigits);
+      document.getElementById("storyModal").classList.remove("hidden");
+    };
+
+    function renderStoryModalContent(ownerDigits) {
+      const story = storiesMap[ownerDigits];
+      if (!story) return;
+
+      const prof = peerProfilesMap[ownerDigits] || {};
+      const name = ownerDigits === currentUser.privateIdDigits ? currentUser.name : (prof.name || story.ownerName || "User");
+      const photo = ownerDigits === currentUser.privateIdDigits ? currentUser.photoUrl : (prof.photoUrl || story.ownerPhoto || "");
+
+      setAvatarContent(document.getElementById("storyAuthorAvatar"), name, photo);
+      document.getElementById("storyAuthorName").textContent = name;
+      document.getElementById("storyTimeText").textContent = getRemainingHoursLabel(story);
+
+      const stage = document.getElementById("storyMediaStage");
+      if (story.mediaType === "video") {
+        stage.innerHTML = `<video src="${story.mediaData}" controls autoplay loop playsinline></video>`;
+      } else {
+        stage.innerHTML = `<img src="${story.mediaData}" alt="Story" />`;
+      }
+
+      const isMine = ownerDigits === currentUser.privateIdDigits;
+      document.getElementById("deleteMyStoryBtn").classList.toggle("hidden", !isMine);
+      document.getElementById("addNewStoryBtn").classList.toggle("hidden", !isMine);
+
+      const seenPanel = document.getElementById("storySeenPanel");
+      seenPanel.classList.toggle("hidden", !isMine);
+
+      if (isMine) {
+        const viewers = Object.values(story.seenBy || {});
+        document.getElementById("seenCountText").textContent = String(viewers.length);
+        const listEl = document.getElementById("seenUsersList");
+        if (!viewers.length) {
+          listEl.innerHTML = `<div style="font-size:12px;opacity:0.7;">No one has seen your story yet.</div>`;
+        } else {
+          listEl.innerHTML = viewers
+            .map((v) => {
+              const vProf = peerProfilesMap[v.privateIdDigits] || {};
+              const vName = vProf.name || v.name || "User";
+              const vPhoto = vProf.photoUrl || v.photoUrl || "";
+              return `
+                <div class="seen-user-row">
+                  <div class="avatar" style="width:32px;height:32px;font-size:11px;">
+                    ${vPhoto ? `<img src="${escapeHtml(vPhoto)}" alt="${escapeHtml(vName)}" />` : getInitials(vName)}
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-weight:700;">${escapeHtml(vName)}</div>
+                    <div style="font-size:11px;opacity:0.7;">Seen at ${escapeHtml(v.seenAt || "")}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+    }
+
+    window.deleteMyStory = async function () {
+      if (!currentUser) return;
+      await deleteDoc(doc(db, "lifeline_stories", currentUser.privateIdDigits)).catch(() => {});
+      delete storiesMap[currentUser.privateIdDigits];
+      renderStoriesStrip();
+      window.closeStoryModal();
+    };
+
+    window.closeStoryModal = function () {
+      activeStoryOwnerDigits = null;
+      document.getElementById("storyMediaStage").innerHTML = "";
+      document.getElementById("storyModal").classList.add("hidden");
+    };
 
     window.switchTab = function (tab) {
       const titles = { chats: "Chats", contacts: "Contacts", profile: "Profile", settings: "Settings" };
@@ -1314,15 +1897,17 @@
 
       setAvatarContent(document.getElementById("convAvatar"), displayName, photoUrl);
       document.getElementById("convTitle").textContent = displayName;
+      document.getElementById("convSubtitle").textContent = `ID: ${activePeer.privateId}`;
       document.getElementById("convOnlineDot").classList.toggle("hidden", !isOnline);
 
-      if (isTypingHere) {
-        document.getElementById("convSubtitle").innerHTML = `<span class="typing-label">typing...</span>`;
-      } else if (isOnline) {
-        document.getElementById("convSubtitle").textContent = `Active now • ID: ${activePeer.privateId}`;
-      } else {
-        document.getElementById("convSubtitle").textContent = `ID: ${activePeer.privateId}`;
-      }
+      const dot = document.getElementById("barStatusDot");
+      const statusText = document.getElementById("barStatusText");
+      const typingEl = document.getElementById("barTypingText");
+
+      dot.classList.toggle("active", isOnline);
+      statusText.textContent = isOnline ? "Active now" : "Offline";
+      typingEl.classList.toggle("hidden", !isTypingHere);
+      typingEl.textContent = `${displayName} is typing...`;
     }
 
     window.openConversation = function (peerDigits) {
@@ -1332,11 +1917,14 @@
         name: formatPrivateId(peerDigits)
       };
       activePeer = contact;
+      renderedMessageIds = new Set();
       subscribeToPeerProfile(peerDigits);
       updateConversationHeaderStatus();
 
       window.cancelReply();
+      window.clearAttachedPhoto();
       document.getElementById("callBanner").classList.add("hidden");
+      document.getElementById("messagesArea").innerHTML = "";
       document.getElementById("conversationView").classList.remove("hidden");
 
       if (unsubMessages) unsubMessages();
@@ -1361,7 +1949,6 @@
             }
             knownIncomingIds.add(m.id);
 
-            // Mark incoming message as seen when conversation is open
             if (!m.seen) {
               updateDoc(doc(db, "lifeline_rooms", room, "messages", m.id), {
                 seen: true
@@ -1376,44 +1963,127 @@
       });
     };
 
+    function buildMessageRowHtml(m, animateNew) {
+      const isMe = m.senderDigits === currentUser.privateIdDigits;
+      const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
+      const replyHtml = m.replyTo
+        ? `<div class="quoted-box"><b>${escapeHtml(m.replyTo.senderName || "Reply")}:</b> ${escapeHtml(m.replyTo.text || "")}</div>`
+        : "";
+      const imgHtml = m.imageData
+        ? `<img class="bubble-img" src="${m.imageData}" alt="Photo" onclick="window.openImagePreview('${m.id}')" />`
+        : "";
+
+      return `
+        <div id="msg-row-${m.id}" class="msg-row ${isMe ? "me" : "them"} ${animateNew ? "new-anim" : ""}">
+          ${isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
+          <div class="bubble ${isMe ? "me" : "them"}">
+            ${replyHtml}
+            ${imgHtml}
+            ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+            <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
+          </div>
+          ${!isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
+        </div>
+      `;
+    }
+
     function renderMessages() {
       const area = document.getElementById("messagesArea");
+      if (!area) return;
+
       if (!currentMessagesCache.length) {
         area.innerHTML = `<div class="empty-state">No messages yet. Say hello to ${escapeHtml(activePeer?.name || "")}!</div>`;
+        renderedMessageIds.clear();
         return;
       }
 
-      area.innerHTML = currentMessagesCache
-        .map((m) => {
-          const isMe = m.senderDigits === currentUser.privateIdDigits;
-          const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
-          const replyHtml = m.replyTo
-            ? `<div class="quoted-box"><b>${escapeHtml(m.replyTo.senderName || "Reply")}:</b> ${escapeHtml(m.replyTo.text || "")}</div>`
-            : "";
+      const emptyEl = area.querySelector(".empty-state");
+      if (emptyEl) emptyEl.remove();
 
-          return `
-            <div class="msg-row ${isMe ? "me" : "them"}">
-              ${isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
-              <div class="bubble ${isMe ? "me" : "them"}">
-                ${replyHtml}
-                <div>${escapeHtml(m.text)}</div>
-                <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
-              </div>
-              ${!isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
-            </div>
-          `;
-        })
-        .join("");
+      let addedAny = false;
+      for (const m of currentMessagesCache) {
+        const existingRow = document.getElementById(`msg-row-${m.id}`);
+        if (!existingRow) {
+          const isNewAfterInitial = renderedMessageIds.size > 0;
+          area.insertAdjacentHTML("beforeend", buildMessageRowHtml(m, isNewAfterInitial));
+          renderedMessageIds.add(m.id);
+          addedAny = true;
+        } else {
+          // Update seen/status text in-place without recreating or jumping the row
+          const metaEl = existingRow.querySelector(".bubble-meta");
+          if (metaEl) {
+            const isMe = m.senderDigits === currentUser.privateIdDigits;
+            const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
+            const nextMeta = `${m.time || ""}${seenText}`;
+            if (metaEl.textContent !== nextMeta) {
+              metaEl.textContent = nextMeta;
+            }
+          }
+        }
+      }
 
-      area.scrollTop = area.scrollHeight;
+      if (addedAny) {
+        area.scrollTop = area.scrollHeight;
+      }
     }
+
+    window.openImagePreview = function (msgId) {
+      const msg = currentMessagesCache.find((x) => x.id === msgId);
+      if (!msg?.imageData) return;
+      activeStoryOwnerDigits = null;
+      document.getElementById("storyAuthorAvatar").textContent = "📷";
+      document.getElementById("storyAuthorName").textContent = msg.senderName || "Photo";
+      document.getElementById("storyTimeText").textContent = msg.time || "";
+      document.getElementById("deleteMyStoryBtn").classList.add("hidden");
+      document.getElementById("addNewStoryBtn").classList.add("hidden");
+      document.getElementById("storySeenPanel").classList.add("hidden");
+      document.getElementById("storyMediaStage").innerHTML = `<img src="${msg.imageData}" alt="Full photo" />`;
+      document.getElementById("storyModal").classList.remove("hidden");
+    };
+
+    window.handleChatPhotoSelect = function (event) {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          attachedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          document.getElementById("attachThumb").src = attachedPhotoDataUrl;
+          document.getElementById("attachPreviewBar").classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearAttachedPhoto = function () {
+      attachedPhotoDataUrl = "";
+      document.getElementById("attachThumb").removeAttribute("src");
+      document.getElementById("attachPreviewBar").classList.add("hidden");
+    };
 
     window.setReply = function (msgId) {
       const found = currentMessagesCache.find((x) => x.id === msgId);
       if (!found) return;
       replyTarget = {
         id: found.id,
-        text: found.text,
+        text: found.text || (found.imageData ? "[Photo]" : ""),
         senderName: found.senderName || (found.senderDigits === currentUser.privateIdDigits ? "You" : activePeer?.name || "User")
       };
       document.getElementById("replyToName").textContent = `Replying to ${replyTarget.senderName}`;
@@ -1450,6 +2120,7 @@
       if (unsubMessages) unsubMessages();
       activePeer = null;
       window.cancelReply();
+      window.clearAttachedPhoto();
       document.getElementById("conversationView").classList.add("hidden");
     };
 
@@ -1457,7 +2128,9 @@
       e.preventDefault();
       const input = document.getElementById("messageInput");
       const text = input.value.trim();
-      if (!text || !activePeer || !currentUser) return;
+      const imageData = attachedPhotoDataUrl;
+
+      if ((!text && !imageData) || !activePeer || !currentUser) return;
 
       const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -1465,6 +2138,7 @@
 
       input.value = "";
       window.cancelReply();
+      window.clearAttachedPhoto();
 
       await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
         typingTo: ""
@@ -1474,6 +2148,7 @@
         senderDigits: currentUser.privateIdDigits,
         senderName: currentUser.name,
         text,
+        imageData: imageData || "",
         time,
         seen: false,
         replyTo: attachedReply,
@@ -1560,6 +2235,7 @@
       localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
       window.toggleProfileEdit(false);
       renderProfile();
+      renderStoriesStrip();
     };
 
     window.copyMyId = function () {
@@ -1568,7 +2244,6 @@
       alert(`Copied Private ID: ${currentUser.privateId}`);
     };
 
-    // Init theme & auto-login session
     applyTheme(prefs.theme);
     try {
       const saved = localStorage.getItem(SESSION_KEY);
