@@ -196,7 +196,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .btn:active { transform: scale(0.97); }
@@ -205,6 +205,34 @@
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+
+    .btn-google {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .btn-google:hover { background: var(--bg); }
+    .btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px 0 12px;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
     .error-text { color: var(--danger); font-size: 12px; margin-bottom: 10px; }
     .success-text { color: var(--success); font-size: 12px; margin-bottom: 10px; }
@@ -530,7 +558,6 @@
       flex-shrink: 0;
     }
 
-    /* Smooth Gallery & Messenger-style Send Icon Buttons */
     .gallery-btn {
       width: 40px;
       height: 40px;
@@ -859,17 +886,17 @@
       <div class="brand-badge">💬 Life Line</div>
       <h1 class="hero-title">Real-time chat with your <span>Private ID.</span></h1>
       <p class="hero-sub">
-        Create an account once and stay signed in automatically. Share your 9-digit Private ID to connect with friends.
+        Sign in with Google or create an account once to unlock your 9-digit Private ID and stay signed in automatically.
       </p>
 
       <div class="card">
         <div class="tabs">
-          <button id="tabCreate" class="tab-btn active" type="button" onclick="window.switchAuthTab('create')">Create account</button>
-          <button id="tabSignIn" class="tab-btn" type="button" onclick="window.switchAuthTab('signin')">Sign in</button>
+          <button id="tabSignIn" class="tab-btn active" type="button" onclick="window.switchAuthTab('signin')">Sign in</button>
+          <button id="tabCreate" class="tab-btn" type="button" onclick="window.switchAuthTab('create')">Create account</button>
         </div>
 
         <form id="authForm" onsubmit="window.handleAuthSubmit(event)">
-          <div id="nameFieldWrap" class="field">
+          <div id="nameFieldWrap" class="field hidden">
             <label for="authName">Full Name</label>
             <input id="authName" class="input" type="text" placeholder="e.g. Nur islam" />
           </div>
@@ -882,7 +909,21 @@
             <input id="authPassword" class="input" type="password" placeholder="Enter password" required />
           </div>
           <div id="authError" class="error-text hidden"></div>
-          <button id="authSubmitBtn" class="btn btn-primary" type="submit">Create account</button>
+
+          <!-- Google Logo Button Right Above Sign In -->
+          <button id="googleAuthBtn" class="btn btn-google" type="button" onclick="window.handleGoogleSignIn()">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.8z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span id="googleBtnLabel">Continue with Google</span>
+          </button>
+
+          <div class="auth-divider">OR</div>
+
+          <button id="authSubmitBtn" class="btn btn-primary" type="submit">Sign in</button>
         </form>
       </div>
     </div>
@@ -988,6 +1029,10 @@
           <div class="setting-row">
             <span>Bubble Notification Sound</span>
             <input id="setBubbleSound" type="checkbox" checked onchange="window.toggleBubbleSound(this.checked)" />
+          </div>
+          <div class="setting-row">
+            <span>Push Notifications (FCM)</span>
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.requestNotificationSetup()">Enable Alert</button>
           </div>
         </div>
 
@@ -1117,6 +1162,15 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
       getFirestore,
       doc,
       getDoc,
@@ -1132,6 +1186,12 @@
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getMessaging,
+      getToken,
+      onMessage,
+      isSupported
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDOrryntyG3nYIej6LZ94q7AnI3-n6T_fU",
@@ -1143,6 +1203,7 @@
       measurementId: "G-8ZPNXQRQD7"
     };
 
+    const VAPID_KEY = "BEShmARrc0CV_oGfAYyNlQe4N-9L8k2y2p2hcPIjgnizXkSX2oWgiDZwJ9pnFqNE0LL7CTdV4IACor_-rgUyGwI";
     const STORY_DURATION_MS = 12 * 60 * 60 * 1000;
     const MAX_STORY_DATA_CHARS = 880000;
 
@@ -1157,13 +1218,20 @@
     ];
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    let messagingInstance = null;
+    let foregroundListenerAttached = false;
 
     const SESSION_KEY = "lifeline_firestore_user_v1";
     const PREFS_KEY = "lifeline_prefs_v1";
 
-    let authMode = "create";
+    let authMode = "signin";
     let currentUser = null;
+    let appInitialized = false;
     let contactsList = [];
     let peerProfilesMap = {};
     let storiesMap = {};
@@ -1250,6 +1318,72 @@
       savePrefs();
     };
 
+    async function setupPushNotifications(userDigits, interactive = false) {
+      try {
+        if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+          if (interactive) alert("এই ব্রাউজারে Push Notification সাপোর্ট নেই।");
+          return;
+        }
+        const supported = await isSupported().catch(() => false);
+        if (!supported) {
+          if (interactive) alert("এই পরিবেশে Firebase Messaging সাপোর্ট নেই।");
+          return;
+        }
+
+        let permission = Notification.permission;
+        if (permission === "default") {
+          permission = await Notification.requestPermission();
+        }
+        if (permission !== "granted") {
+          if (interactive) alert("নোটিফিকেশন পারমিশন দেওয়া হয়নি।");
+          return;
+        }
+
+        const reg = await navigator.serviceWorker.register("./firebase-messaging-sw.js", {
+          scope: "/Life-Line/"
+        });
+
+        if (!messagingInstance) {
+          messagingInstance = getMessaging(app);
+        }
+
+        const token = await getToken(messagingInstance, {
+          vapidKey: VAPID_KEY,
+          serviceWorkerRegistration: reg
+        });
+
+        if (token && userDigits) {
+          await updateDoc(doc(db, "lifeline_users", userDigits), {
+            fcmToken: token
+          }).catch(() => {});
+          if (interactive) {
+            alert("Push Notification চালু হয়েছে এবং টোকেন সংরক্ষিত হয়েছে!");
+          }
+        }
+
+        if (!foregroundListenerAttached) {
+          foregroundListenerAttached = true;
+          onMessage(messagingInstance, (payload) => {
+            playBubbleSound();
+            const title = payload.notification?.title || "Life Line";
+            const body = payload.notification?.body || "New message received";
+            if (!activePeer) {
+              alert(`${title}: ${body}`);
+            }
+          });
+        }
+      } catch (err) {
+        if (interactive) {
+          alert(`FCM সেটআপে সমস্যা: ${err.message || err}`);
+        }
+      }
+    }
+
+    window.requestNotificationSetup = async function () {
+      if (!currentUser) return;
+      await setupPushNotifications(currentUser.privateIdDigits, true);
+    };
+
     function playBubbleSound() {
       if (!prefs.bubbleSound) return;
       try {
@@ -1321,7 +1455,96 @@
       document.getElementById("tabSignIn").classList.toggle("active", !isCreate);
       document.getElementById("nameFieldWrap").classList.toggle("hidden", !isCreate);
       document.getElementById("authSubmitBtn").textContent = isCreate ? "Create account" : "Sign in";
+      document.getElementById("googleBtnLabel").textContent = isCreate ? "Sign up with Google" : "Continue with Google";
       document.getElementById("authError").classList.add("hidden");
+    };
+
+    async function generateUniquePrivateId() {
+      for (let i = 0; i < 8; i++) {
+        const candidate = String(Math.floor(100000000 + Math.random() * 900000000));
+        const snap = await getDoc(doc(db, "lifeline_users", candidate));
+        if (!snap.exists()) return candidate;
+      }
+      throw new Error("Could not generate unique Private ID.");
+    }
+
+    async function syncFirebaseAuthUser(fbUser, customName = "") {
+      const uid = fbUser.uid;
+      const email = (fbUser.email || "").toLowerCase();
+      const uidRef = doc(db, "lifeline_auth_links", uid);
+      const uidSnap = await getDoc(uidRef);
+
+      if (uidSnap.exists()) {
+        const { privateIdDigits } = uidSnap.data();
+        const userSnap = await getDoc(doc(db, "lifeline_users", privateIdDigits));
+        if (userSnap.exists()) {
+          const existingProfile = userSnap.data();
+          await updateDoc(doc(db, "lifeline_users", privateIdDigits), {
+            uid,
+            isActive: prefs.activeStatus,
+            typingTo: ""
+          }).catch(() => {});
+          return { ...existingProfile, uid, isActive: prefs.activeStatus };
+        }
+      }
+
+      if (email) {
+        const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
+        const emailSnap = await getDocs(emailQ);
+        if (!emailSnap.empty) {
+          const existingProfile = emailSnap.docs[0].data();
+          const digits = existingProfile.privateIdDigits;
+          await updateDoc(doc(db, "lifeline_users", digits), {
+            uid,
+            isActive: prefs.activeStatus,
+            typingTo: ""
+          }).catch(() => {});
+          await setDoc(uidRef, { privateIdDigits: digits, email });
+          return { ...existingProfile, uid, isActive: prefs.activeStatus };
+        }
+      }
+
+      const idDigits = await generateUniquePrivateId();
+      const displayName =
+        customName ||
+        fbUser.displayName ||
+        (email ? email.split("@")[0] : "User");
+
+      const userObj = {
+        uid,
+        privateIdDigits: idDigits,
+        privateId: formatPrivateId(idDigits),
+        name: displayName,
+        email,
+        bio: "",
+        photoUrl: fbUser.photoURL || "",
+        isActive: prefs.activeStatus,
+        typingTo: ""
+      };
+
+      await setDoc(doc(db, "lifeline_users", idDigits), userObj);
+      await setDoc(uidRef, { privateIdDigits: idDigits, email });
+      return userObj;
+    }
+
+    window.handleGoogleSignIn = async function () {
+      const errEl = document.getElementById("authError");
+      const btn = document.getElementById("googleAuthBtn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const profile = await syncFirebaseAuthUser(result.user);
+        currentUser = profile;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        startApp();
+      } catch (err) {
+        errEl.textContent = err.message || "Google sign-in failed.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+      }
     };
 
     window.handleAuthSubmit = async function (e) {
@@ -1338,59 +1561,30 @@
       btn.textContent = "Connecting...";
 
       try {
+        let cred;
         if (authMode === "create") {
           if (!name) throw new Error("Please enter your full name.");
-          const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
-          const existingSnap = await getDocs(emailQ);
-          if (!existingSnap.empty) {
-            throw new Error("Email already registered. Please switch to Sign in.");
-          }
-
-          let idDigits = "";
-          for (let i = 0; i < 8; i++) {
-            const candidate = String(Math.floor(100000000 + Math.random() * 900000000));
-            const snap = await getDoc(doc(db, "lifeline_users", candidate));
-            if (!snap.exists()) {
-              idDigits = candidate;
-              break;
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          try {
+            cred = await signInWithEmailAndPassword(auth, email, password);
+          } catch (signInErr) {
+            const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
+            const snap = await getDocs(emailQ);
+            if (!snap.empty && snap.docs[0].data().password === password) {
+              cred = await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+              throw signInErr;
             }
           }
-          if (!idDigits) throw new Error("Could not generate unique Private ID.");
-
-          const userObj = {
-            privateIdDigits: idDigits,
-            privateId: formatPrivateId(idDigits),
-            name,
-            email,
-            password,
-            bio: "",
-            photoUrl: "",
-            isActive: prefs.activeStatus,
-            typingTo: ""
-          };
-
-          await setDoc(doc(db, "lifeline_users", idDigits), userObj);
-          currentUser = userObj;
-        } else {
-          const emailQ = query(collection(db, "lifeline_users"), where("email", "==", email));
-          const snap = await getDocs(emailQ);
-          if (snap.empty) {
-            throw new Error("No account found with this email.");
-          }
-          const found = snap.docs[0].data();
-          if (found.password !== password) {
-            throw new Error("Wrong password.");
-          }
-          currentUser = found;
-          await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
-            isActive: prefs.activeStatus
-          }).catch(() => {});
         }
 
+        const profile = await syncFirebaseAuthUser(cred.user, name);
+        currentUser = profile;
         localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
         startApp();
       } catch (err) {
-        errEl.textContent = err.message || "Connection error.";
+        errEl.textContent = err.message || "Authentication failed.";
         errEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -1399,15 +1593,22 @@
     };
 
     function startApp() {
+      if (!currentUser) return;
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("topbarPrivateId").textContent = `ID: ${currentUser.privateId}`;
       document.getElementById("setActiveStatus").checked = Boolean(prefs.activeStatus);
       document.getElementById("setBubbleSound").checked = Boolean(prefs.bubbleSound);
       renderThemeGrid();
-      window.switchTab("chats");
+
+      if (!appInitialized) {
+        appInitialized = true;
+        window.switchTab("chats");
+      }
+
       subscribeToContacts();
       subscribeToStories();
+      setupPushNotifications(currentUser.privateIdDigits, false);
 
       if (storyCleanupInterval) clearInterval(storyCleanupInterval);
       storyCleanupInterval = setInterval(() => {
@@ -1424,6 +1625,7 @@
           typingTo: ""
         }).catch(() => {});
       }
+      await signOut(auth).catch(() => {});
       if (unsubContacts) unsubContacts();
       if (unsubMessages) unsubMessages();
       if (unsubStories) unsubStories();
@@ -1431,6 +1633,7 @@
       peerProfileUnsubs = {};
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
+      appInitialized = false;
       contactsList = [];
       activePeer = null;
       document.getElementById("mainApp").classList.add("hidden");
@@ -1464,7 +1667,6 @@
       });
     }
 
-    /* 12-Hour Auto-Delete Story System + Own Story Preview + Video Support */
     function isStoryExpired(st) {
       const createdAt = Number(st?.createdAt || 0);
       if (!createdAt) return true;
@@ -1601,7 +1803,7 @@
 
       const isVideo = file.type.startsWith("video/");
       if (isVideo && file.size > 650 * 1024) {
-        alert("ভিডিও ফাইলটি বড় হয়ে গেছে (Firestore 1MB সীমা)। অনুগ্রহ করে ২–৪ সেকেন্ডের খুব ছোট/হালকা ভিডিও অথবা ছবি সিলেক্ট করুন।");
+        alert("ভিডিও ফাইলটি বড় হয়ে গেছে। অনুগ্রহ করে ছোট ভিডিও অথবা ছবি সিলেক্ট করুন।");
         return;
       }
 
@@ -2009,7 +2211,6 @@
           renderedMessageIds.add(m.id);
           addedAny = true;
         } else {
-          // Update seen/status text in-place without recreating or jumping the row
           const metaEl = existingRow.querySelector(".bubble-meta");
           if (metaEl) {
             const isMe = m.senderDigits === currentUser.privateIdDigits;
@@ -2245,20 +2446,22 @@
     };
 
     applyTheme(prefs.theme);
-    try {
-      const saved = localStorage.getItem(SESSION_KEY);
-      if (saved) {
-        currentUser = JSON.parse(saved);
-        if (currentUser?.privateIdDigits) {
-          updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
-            isActive: prefs.activeStatus
-          }).catch(() => {});
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        try {
+          const profile = await syncFirebaseAuthUser(fbUser);
+          currentUser = profile;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
           startApp();
+        } catch {
+          // ignore
         }
+      } else if (!currentUser) {
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
       }
-    } catch {
-      // ignore
-    }
+    });
   </script>
 </body>
 </html>
