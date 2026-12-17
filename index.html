@@ -416,19 +416,50 @@
 
     .chat-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .chat-row {
+    .chat-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .chat-card.unseen-heading {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card) 55%);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+    }
+
+    .chat-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .chat-row:hover { border-color: var(--primary); }
+    .unseen-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    .unseen-msg-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 5px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
 
@@ -481,13 +512,22 @@
       gap: 6px;
     }
 
+    .row-id-line {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .row-sub {
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .typing-label {
@@ -634,15 +674,16 @@
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       overflow-anchor: none;
     }
 
     .msg-row {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 6px;
       flex-shrink: 0;
+      position: relative;
     }
 
     .msg-row.new-anim {
@@ -652,15 +693,21 @@
     .msg-row.me { justify-content: flex-end; }
     .msg-row.them { justify-content: flex-start; }
 
+    .msg-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .reply-trigger {
       border: none;
       background: transparent;
       color: var(--muted);
       font-size: 13px;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 3px 6px;
       border-radius: 8px;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .reply-trigger:hover {
@@ -669,8 +716,17 @@
       opacity: 1;
     }
 
+    .msg-col {
+      max-width: 78%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .msg-row.me .msg-col { align-items: flex-end; }
+    .msg-row.them .msg-col { align-items: flex-start; }
+
     .bubble {
-      max-width: 76%;
       padding: 10px 13px;
       border-radius: 16px;
       font-size: 14px;
@@ -719,6 +775,60 @@
       display: flex;
       justify-content: flex-end;
       gap: 4px;
+    }
+
+    .reaction-picker {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin-top: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      animation: popIn 0.15s ease;
+    }
+
+    .reaction-choice {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 50%;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .reaction-choice:hover {
+      transform: scale(1.25);
+      background: var(--primary-soft);
+    }
+
+    .reactions-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .react-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .react-badge.mine {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .attach-preview-bar, .reply-bar {
@@ -1079,7 +1189,7 @@
             </div>
             <div style="min-width: 0;">
               <div id="convTitle" class="row-name">User</div>
-              <div id="convSubtitle" class="row-sub">ID: --- --- ---</div>
+              <div id="convSubtitle" class="row-id-line">ID: --- --- ---</div>
             </div>
           </div>
           <div style="display: flex; gap: 6px;">
@@ -1212,6 +1322,7 @@
       where,
       getDocs,
       orderBy,
+      limitToLast,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -1235,6 +1346,7 @@
     const VAPID_KEY = "BEShmARrc0CV_oGfAYyNlQe4N-9L8k2y2p2hcPIjgnizXkSX2oWgiDZwJ9pnFqNE0LL7CTdV4IACor_-rgUyGwI";
     const STORY_DURATION_MS = 12 * 60 * 60 * 1000;
     const MAX_STORY_DATA_CHARS = 880000;
+    const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
 
     const THEMES = [
       { id: "default", name: "Classic Blue", color: "#2563eb" },
@@ -1263,10 +1375,12 @@
     let appInitialized = false;
     let contactsList = [];
     let peerProfilesMap = {};
+    let lastMessageMap = {};
     let storiesMap = {};
     let activePeer = null;
     let activeStoryOwnerDigits = null;
     let replyTarget = null;
+    let openReactionMsgId = null;
     let attachedPhotoDataUrl = "";
     let pendingPhotoDataUrl = "";
 
@@ -1281,6 +1395,7 @@
     let unsubMessages = null;
     let unsubStories = null;
     let peerProfileUnsubs = {};
+    let lastMsgUnsubs = {};
 
     let prefs = loadPrefs();
 
@@ -1678,7 +1793,10 @@
       if (unsubMessages) unsubMessages();
       if (unsubStories) unsubStories();
       Object.values(peerProfileUnsubs).forEach((fn) => fn && fn());
+      Object.values(lastMsgUnsubs).forEach((fn) => fn && fn());
       peerProfileUnsubs = {};
+      lastMsgUnsubs = {};
+      lastMessageMap = {};
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       appInitialized = false;
@@ -1701,6 +1819,24 @@
       });
     }
 
+    function subscribeToLastMessage(peerDigits) {
+      if (!currentUser || lastMsgUnsubs[peerDigits]) return;
+      const room = getRoomId(currentUser.privateIdDigits, peerDigits);
+      const qLast = query(
+        collection(db, "lifeline_rooms", room, "messages"),
+        orderBy("createdAt", "desc"),
+        limitToLast(1)
+      );
+      lastMsgUnsubs[peerDigits] = onSnapshot(qLast, (snap) => {
+        if (snap.empty) {
+          delete lastMessageMap[peerDigits];
+        } else {
+          lastMessageMap[peerDigits] = snap.docs[0].data();
+        }
+        window.renderChats();
+      });
+    }
+
     function subscribeToContacts() {
       if (!currentUser) return;
       if (unsubContacts) unsubContacts();
@@ -1708,7 +1844,10 @@
       const myContactsCol = collection(db, "lifeline_users", currentUser.privateIdDigits, "contacts");
       unsubContacts = onSnapshot(myContactsCol, (snapshot) => {
         contactsList = snapshot.docs.map((d) => d.data());
-        contactsList.forEach((c) => subscribeToPeerProfile(c.privateIdDigits));
+        contactsList.forEach((c) => {
+          subscribeToPeerProfile(c.privateIdDigits);
+          subscribeToLastMessage(c.privateIdDigits);
+        });
         window.renderChats();
         renderContacts();
         renderStoriesStrip();
@@ -2002,9 +2141,20 @@
       window.renderChats();
     };
 
+    function getContactActivityTimestamp(contact) {
+      const lastMsg = lastMessageMap[contact.privateIdDigits];
+      const msgTs = Number(lastMsg?.createdAt || 0);
+      const addedTs = Number(contact?.addedAt || 0);
+      return msgTs > 0 ? msgTs : addedTs;
+    }
+
     window.renderChats = function () {
       const q = (document.getElementById("chatSearch").value || "").toLowerCase().trim();
-      const filtered = contactsList.filter((c) => {
+      const sortedContacts = [...contactsList].sort(
+        (a, b) => getContactActivityTimestamp(b) - getContactActivityTimestamp(a)
+      );
+
+      const filtered = sortedContacts.filter((c) => {
         const prof = peerProfilesMap[c.privateIdDigits] || {};
         const name = (prof.name || c.name || "").toLowerCase();
         const pid = (c.privateId || "").toLowerCase();
@@ -2024,24 +2174,39 @@
           const photoUrl = prof.photoUrl || "";
           const isOnline = Boolean(prof.isActive);
           const isTypingHere = prof.typingTo === currentUser.privateIdDigits;
+          const lastMsg = lastMessageMap[c.privateIdDigits];
+
+          const isIncomingUnseen =
+            Boolean(lastMsg) &&
+            lastMsg.senderDigits !== currentUser.privateIdDigits &&
+            !lastMsg.seen;
+
+          const msgLabel = lastMsg
+            ? (lastMsg.text ? lastMsg.text : (lastMsg.imageData ? "📷 Photo" : ""))
+            : "";
 
           return `
-            <div class="chat-row" onclick="window.openConversation('${c.privateIdDigits}')">
-              <div class="avatar-wrap">
-                <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
-                ${isOnline ? '<span class="online-dot" title="Active"></span>' : ""}
-              </div>
-              <div class="row-main">
-                <div class="row-name">${escapeHtml(displayName)}</div>
-                <div class="row-sub">
+            <div class="chat-card ${isIncomingUnseen ? "unseen-heading" : ""}">
+              <div class="chat-row" onclick="window.openConversation('${c.privateIdDigits}')">
+                <div class="avatar-wrap">
+                  <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
+                  ${isOnline ? '<span class="online-dot" title="Active"></span>' : ""}
+                </div>
+                <div class="row-main">
+                  <div class="row-name">
+                    <span>${escapeHtml(displayName)}</span>
+                    ${isIncomingUnseen ? '<span class="unseen-badge">NEW MSG</span>' : ""}
+                  </div>
+                  <div class="row-id-line">ID: ${escapeHtml(c.privateId)}</div>
                   ${
                     isTypingHere
-                      ? '<span class="typing-label">typing...</span>'
-                      : `Private ID: ${escapeHtml(c.privateId)}`
+                      ? `<div class="row-sub typing-label">typing...</div>`
+                      : (isIncomingUnseen
+                          ? `<div class="unseen-msg-heading">${escapeHtml(msgLabel)}</div>`
+                          : `<div class="row-sub">${msgLabel ? escapeHtml(msgLabel) : "Tap to start chatting"}</div>`)
                   }
                 </div>
               </div>
-              <span style="font-size:12px;color:var(--primary);font-weight:700;">Chat →</span>
             </div>
           `;
         })
@@ -2082,19 +2247,20 @@
 
         const targetUser = targetSnap.data();
         const myDigits = currentUser.privateIdDigits;
+        const nowTs = Date.now();
 
         await setDoc(doc(db, "lifeline_users", myDigits, "contacts", targetDigits), {
           privateIdDigits: targetDigits,
           privateId: targetUser.privateId,
           name: targetUser.name,
-          addedAt: Date.now()
+          addedAt: nowTs
         });
 
         await setDoc(doc(db, "lifeline_users", targetDigits, "contacts", myDigits), {
           privateIdDigits: myDigits,
           privateId: currentUser.privateId,
           name: currentUser.name,
-          addedAt: Date.now()
+          addedAt: nowTs
         });
 
         document.getElementById("contactIdInput").value = "";
@@ -2124,13 +2290,15 @@
           const displayName = prof.name || c.name;
           const photoUrl = prof.photoUrl || "";
           return `
-            <div class="chat-row">
-              <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
-              <div class="row-main">
-                <div class="row-name">${escapeHtml(displayName)}</div>
-                <div class="row-sub">ID: ${escapeHtml(c.privateId)}</div>
+            <div class="chat-card">
+              <div class="chat-row" onclick="window.openConversation('${c.privateIdDigits}')">
+                <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
+                <div class="row-main">
+                  <div class="row-name">${escapeHtml(displayName)}</div>
+                  <div class="row-sub">ID: ${escapeHtml(c.privateId)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" onclick="event.stopPropagation(); window.openConversation('${c.privateIdDigits}')">Chat</button>
               </div>
-              <button class="btn btn-outline btn-sm" type="button" onclick="window.openConversation('${c.privateIdDigits}')">Chat</button>
             </div>
           `;
         })
@@ -2176,9 +2344,15 @@
         name: formatPrivateId(peerDigits)
       };
       activePeer = contact;
+      openReactionMsgId = null;
       renderedMessageIds = new Set();
       subscribeToPeerProfile(peerDigits);
       updateConversationHeaderStatus();
+
+      if (lastMessageMap[peerDigits] && lastMessageMap[peerDigits].senderDigits !== currentUser.privateIdDigits) {
+        lastMessageMap[peerDigits] = { ...lastMessageMap[peerDigits], seen: true };
+        window.renderChats();
+      }
 
       window.cancelReply();
       window.clearAttachedPhoto();
@@ -2210,11 +2384,18 @@
             knownIncomingIds.add(m.id);
 
             if (!m.seen) {
+              m.seen = true;
               updateDoc(doc(db, "lifeline_rooms", room, "messages", m.id), {
                 seen: true
               }).catch(() => {});
             }
           }
+        }
+
+        if (currentMessagesCache.length) {
+          const tailMsg = currentMessagesCache[currentMessagesCache.length - 1];
+          lastMessageMap[peerDigits] = { ...tailMsg };
+          window.renderChats();
         }
 
         if (latestIncoming) {
@@ -2231,6 +2412,87 @@
       });
     };
 
+    window.toggleReactionPicker = function (msgId) {
+      openReactionMsgId = openReactionMsgId === msgId ? null : msgId;
+      renderMessages();
+    };
+
+    window.toggleMessageReaction = async function (msgId, emoji) {
+      if (!activePeer || !currentUser) return;
+      const msg = currentMessagesCache.find((x) => x.id === msgId);
+      if (!msg) return;
+
+      const myDigits = currentUser.privateIdDigits;
+      const currentMap = { ...(msg.reactions || {}) };
+
+      if (currentMap[myDigits] === emoji) {
+        delete currentMap[myDigits];
+      } else {
+        currentMap[myDigits] = emoji;
+      }
+
+      openReactionMsgId = null;
+      msg.reactions = currentMap;
+      renderMessages();
+
+      const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
+      await updateDoc(doc(db, "lifeline_rooms", room, "messages", msgId), {
+        reactions: currentMap
+      }).catch(() => {});
+    };
+
+    function buildReactionsHtml(msg) {
+      const reactionsObj = msg.reactions || {};
+      const counts = {};
+      let myEmoji = "";
+
+      Object.entries(reactionsObj).forEach(([userDigits, emoji]) => {
+        if (!emoji) return;
+        counts[emoji] = (counts[emoji] || 0) + 1;
+        if (userDigits === currentUser.privateIdDigits) {
+          myEmoji = emoji;
+        }
+      });
+
+      const badges = Object.entries(counts)
+        .map(([emoji, count]) => {
+          const isMine = myEmoji === emoji;
+          return `
+            <button
+              type="button"
+              class="react-badge ${isMine ? "mine" : ""}"
+              onclick="window.toggleMessageReaction('${msg.id}', '${emoji}')"
+            >
+              <span>${emoji}</span>
+              <span>${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const picker =
+        openReactionMsgId === msg.id
+          ? `
+            <div class="reaction-picker">
+              ${REACTION_EMOJIS.map(
+                (em) => `
+                  <button
+                    type="button"
+                    class="reaction-choice"
+                    onclick="window.toggleMessageReaction('${msg.id}', '${em}')"
+                  >${em}</button>
+                `
+              ).join("")}
+            </div>
+          `
+          : "";
+
+      return `
+        ${badges ? `<div class="reactions-badges">${badges}</div>` : ""}
+        ${picker}
+      `;
+    }
+
     function buildMessageRowHtml(m, animateNew) {
       const isMe = m.senderDigits === currentUser.privateIdDigits;
       const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
@@ -2241,16 +2503,26 @@
         ? `<img class="bubble-img" src="${m.imageData}" alt="Photo" onclick="window.openImagePreview('${m.id}')" />`
         : "";
 
+      const actionsHtml = `
+        <div class="msg-actions">
+          <button class="reply-trigger" type="button" title="React" onclick="window.toggleReactionPicker('${m.id}')">😊</button>
+          <button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>
+        </div>
+      `;
+
       return `
         <div id="msg-row-${m.id}" class="msg-row ${isMe ? "me" : "them"} ${animateNew ? "new-anim" : ""}">
-          ${isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
-          <div class="bubble ${isMe ? "me" : "them"}">
-            ${replyHtml}
-            ${imgHtml}
-            ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
-            <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
+          ${isMe ? actionsHtml : ""}
+          <div class="msg-col">
+            <div class="bubble ${isMe ? "me" : "them"}">
+              ${replyHtml}
+              ${imgHtml}
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+              <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
+            </div>
+            <div id="react-wrap-${m.id}">${buildReactionsHtml(m)}</div>
           </div>
-          ${!isMe ? `<button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>` : ""}
+          ${!isMe ? actionsHtml : ""}
         </div>
       `;
     }
@@ -2285,6 +2557,10 @@
             if (metaEl.textContent !== nextMeta) {
               metaEl.textContent = nextMeta;
             }
+          }
+          const reactWrap = document.getElementById(`react-wrap-${m.id}`);
+          if (reactWrap) {
+            reactWrap.innerHTML = buildReactionsHtml(m);
           }
         }
       }
@@ -2386,6 +2662,7 @@
       }
       if (unsubMessages) unsubMessages();
       activePeer = null;
+      openReactionMsgId = null;
       window.cancelReply();
       window.clearAttachedPhoto();
       document.getElementById("conversationView").classList.add("hidden");
@@ -2403,10 +2680,21 @@
       const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       const attachedReply = replyTarget ? { ...replyTarget } : null;
+      const createdAtMs = Date.now();
 
       input.value = "";
       window.cancelReply();
       window.clearAttachedPhoto();
+
+      lastMessageMap[activePeer.privateIdDigits] = {
+        senderDigits: currentUser.privateIdDigits,
+        senderName: currentUser.name,
+        text,
+        imageData: imageData || "",
+        time,
+        createdAt: createdAtMs
+      };
+      window.renderChats();
 
       await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
         typingTo: ""
@@ -2419,8 +2707,9 @@
         imageData: imageData || "",
         time,
         seen: false,
+        reactions: {},
         replyTo: attachedReply,
-        createdAt: Date.now(),
+        createdAt: createdAtMs,
         serverTs: serverTimestamp()
       });
     };
