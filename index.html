@@ -6,7 +6,7 @@
   <title>Life Line — Live Private ID Messenger</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #ffffff;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -20,34 +20,38 @@
       --app-height: 100dvh;
     }
 
-    [data-theme="ocean"] {
-      --bg: #f0f9ff; --card: #ffffff; --text: #0f172a; --muted: #475569;
-      --primary: #0284c7; --primary-hover: #0369a1; --primary-soft: #e0f2fe; --border: #bae6fd;
+    /* Per-conversation inbox theme (does NOT change global app background) */
+    .conversation-view {
+      --room-bg: #f8fafc;
+      --room-card: #ffffff;
+      --room-text: #0f172a;
+      --room-muted: #64748b;
+      --room-primary: #2563eb;
+      --room-primary-hover: #1d4ed8;
+      --room-soft: #eff6ff;
+      --room-border: #e2e8f0;
     }
-    [data-theme="emerald"] {
-      --bg: #ecfdf5; --card: #ffffff; --text: #064e3b; --muted: #4b7c6b;
-      --primary: #059669; --primary-hover: #047857; --primary-soft: #d1fae5; --border: #a7f3d0;
+    .conversation-view[data-chat-theme="ocean"] {
+      --room-bg: #f0f9ff; --room-primary: #0284c7; --room-primary-hover: #0369a1; --room-soft: #e0f2fe; --room-border: #bae6fd;
     }
-    [data-theme="purple"] {
-      --bg: #f5f3ff; --card: #ffffff; --text: #1e1b4b; --muted: #5b5680;
-      --primary: #7c3aed; --primary-hover: #6d28d9; --primary-soft: #ede9fe; --border: #ddd6fe;
+    .conversation-view[data-chat-theme="emerald"] {
+      --room-bg: #ecfdf5; --room-primary: #059669; --room-primary-hover: #047857; --room-soft: #d1fae5; --room-border: #a7f3d0;
     }
-    [data-theme="coral"] {
-      --bg: #fff7ed; --card: #ffffff; --text: #291d18; --muted: #7c5e52;
-      --primary: #ea580c; --primary-hover: #c2410c; --primary-soft: #ffedd5; --border: #fed7aa;
+    .conversation-view[data-chat-theme="purple"] {
+      --room-bg: #f5f3ff; --room-primary: #7c3aed; --room-primary-hover: #6d28d9; --room-soft: #ede9fe; --room-border: #ddd6fe;
     }
-    [data-theme="midnight"] {
-      --bg: #090d16; --card: #111827; --text: #f8fafc; --muted: #94a3b8;
-      --primary: #3b82f6; --primary-hover: #2563eb; --primary-soft: #1e293b; --border: #1f2937;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    .conversation-view[data-chat-theme="coral"] {
+      --room-bg: #fff7ed; --room-primary: #ea580c; --room-primary-hover: #c2410c; --room-soft: #ffedd5; --room-border: #fed7aa;
     }
-    [data-theme="rose"] {
-      --bg: #fff1f2; --card: #ffffff; --text: #2c1218; --muted: #7d545e;
-      --primary: #e11d48; --primary-hover: #be123c; --primary-soft: #ffe4e6; --border: #fecdd3;
+    .conversation-view[data-chat-theme="rose"] {
+      --room-bg: #fff1f2; --room-primary: #e11d48; --room-primary-hover: #be123c; --room-soft: #ffe4e6; --room-border: #fecdd3;
     }
-    [data-theme="indigo"] {
-      --bg: #eef2ff; --card: #ffffff; --text: #171940; --muted: #535884;
-      --primary: #4f46e5; --primary-hover: #4338ca; --primary-soft: #e0e7ff; --border: #c7d2fe;
+    .conversation-view[data-chat-theme="indigo"] {
+      --room-bg: #eef2ff; --room-primary: #4f46e5; --room-primary-hover: #4338ca; --room-soft: #e0e7ff; --room-border: #c7d2fe;
+    }
+    .conversation-view[data-chat-theme="midnight"] {
+      --room-bg: #0b1220; --room-card: #111827; --room-text: #f8fafc; --room-muted: #94a3b8;
+      --room-primary: #3b82f6; --room-primary-hover: #2563eb; --room-soft: #1e293b; --room-border: #1f2937;
     }
 
     @keyframes popIn {
@@ -76,13 +80,12 @@
     }
 
     body {
-      background: var(--bg);
+      background: #ffffff;
       color: var(--text);
       height: var(--app-height);
       display: flex;
       justify-content: center;
       align-items: center;
-      transition: background-color 0.2s ease, color 0.18s ease;
     }
 
     .app-shell {
@@ -90,7 +93,7 @@
       max-width: 460px;
       height: var(--app-height);
       max-height: 860px;
-      background: var(--card);
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
@@ -111,12 +114,13 @@
     .auth-screen {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 28px 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 18px;
-      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card) 55%);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #ffffff 55%);
       animation: slideUp 0.25s ease;
     }
 
@@ -134,7 +138,7 @@
     .hero-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
     .card {
-      background: var(--card);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
@@ -144,7 +148,7 @@
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--bg);
+      background: #f1f5f9;
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 16px;
@@ -162,7 +166,7 @@
     }
 
     .tab-btn.active {
-      background: var(--card);
+      background: #ffffff;
       color: var(--text);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
@@ -183,7 +187,7 @@
       padding: 11px 13px;
       font-size: 14px;
       outline: none;
-      background: var(--card);
+      background: #ffffff;
       color: var(--text);
     }
 
@@ -209,18 +213,18 @@
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
 
     .btn-google {
       width: 100%;
-      background: var(--card);
+      background: #ffffff;
       color: var(--text);
       border: 1px solid var(--border);
       margin-bottom: 10px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .btn-google:hover { background: var(--bg); }
+    .btn-google:hover { background: #f8fafc; }
     .btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .auth-divider {
@@ -243,7 +247,7 @@
     .error-text { color: var(--danger); font-size: 12px; margin-bottom: 10px; }
     .success-text { color: var(--success); font-size: 12px; margin-bottom: 10px; }
 
-    .main-app { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .main-app { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #ffffff; }
 
     .topbar {
       padding: 12px 16px;
@@ -251,28 +255,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--card);
+      background: #ffffff;
       flex-shrink: 0;
     }
 
-    .topbar-title { font-size: 18px; font-weight: 800; }
+    .topbar-title { font-size: 18px; font-weight: 800; color: #0f172a; }
 
+    /* Black background for ID chips */
     .id-chip {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: #0f172a;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      border: 1px solid var(--border);
+      border: 1px solid #0f172a;
+      letter-spacing: 0.4px;
     }
 
     .view-container {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 14px 16px;
-      background: var(--bg);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 14px 16px 28px;
+      background: #ffffff;
     }
 
     /* Stories Strip */
@@ -280,6 +289,7 @@
       display: flex;
       gap: 12px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 4px 2px 12px;
       margin-bottom: 6px;
       scrollbar-width: none;
@@ -317,7 +327,7 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: var(--card);
+      background: #ffffff;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -347,7 +357,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid var(--card);
+      border: 2px solid #ffffff;
     }
 
     .story-label {
@@ -386,7 +396,7 @@
     .search-box {
       width: 100%;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: #ffffff;
       color: var(--text);
       border-radius: 16px;
       padding: 10px 36px 10px 38px;
@@ -417,7 +427,7 @@
     .chat-list { display: flex; flex-direction: column; gap: 10px; }
 
     .chat-card {
-      background: var(--card);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
@@ -429,7 +439,7 @@
 
     .chat-card.unseen-heading {
       border-color: var(--primary);
-      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card) 55%);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #ffffff 55%);
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
     }
 
@@ -499,7 +509,7 @@
       height: 12px;
       border-radius: 50%;
       background: var(--success);
-      border: 2px solid var(--card);
+      border: 2px solid #ffffff;
       animation: pulseDot 2s infinite;
     }
 
@@ -515,10 +525,21 @@
     .row-id-line {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 1px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .id-pill-inline {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.3px;
     }
 
     .row-sub {
@@ -531,27 +552,29 @@
     }
 
     .typing-label {
-      color: var(--primary);
+      color: var(--room-primary, var(--primary));
       font-weight: 700;
       font-style: italic;
     }
 
-    /* Conversation View */
+    /* Conversation View (Scoped Theme) */
     .conversation-view {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      background: var(--bg);
+      background: var(--room-bg);
+      color: var(--room-text);
       display: flex;
       flex-direction: column;
       z-index: 20;
       overflow: hidden;
+      transition: background-color 0.2s ease, color 0.18s ease;
     }
 
     .conv-header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      background: var(--room-card);
+      border-bottom: 1px solid var(--room-border);
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -562,8 +585,8 @@
     }
 
     .live-presence-bar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      background: var(--room-card);
+      border-bottom: 1px solid var(--room-border);
       padding: 6px 14px;
       display: flex;
       align-items: center;
@@ -574,8 +597,8 @@
     }
 
     .composer-status-strip {
-      background: var(--card);
-      border-top: 1px solid var(--border);
+      background: var(--room-card);
+      border-top: 1px solid var(--room-border);
       padding: 5px 14px;
       display: flex;
       align-items: center;
@@ -608,9 +631,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      border: 1px solid var(--room-border, var(--border));
+      background: var(--room-card, #ffffff);
+      color: var(--room-text, var(--text));
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -624,9 +647,9 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--primary-soft);
-      color: var(--primary);
+      border: 1px solid var(--room-border);
+      background: var(--room-soft);
+      color: var(--room-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -634,7 +657,6 @@
       flex-shrink: 0;
       transition: transform 0.16s ease, background-color 0.2s ease;
     }
-    .gallery-btn:hover { background: var(--border); }
     .gallery-btn:active { transform: scale(0.92); }
 
     .send-arrow-btn {
@@ -642,7 +664,7 @@
       height: 42px;
       border-radius: 50%;
       border: none;
-      background: var(--primary);
+      background: var(--room-primary);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -652,11 +674,43 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
       transition: transform 0.16s ease, background-color 0.2s ease;
     }
-    .send-arrow-btn:hover { background: var(--primary-hover); }
+    .send-arrow-btn:hover { background: var(--room-primary-hover); }
     .send-arrow-btn:active { transform: scale(0.9); }
 
+    .theme-picker-bar {
+      background: var(--room-card);
+      border-bottom: 1px solid var(--room-border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+    }
+
+    .room-theme-chip {
+      border: 1px solid var(--room-border);
+      background: var(--room-bg);
+      color: var(--room-text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .room-theme-chip.active {
+      border-color: var(--room-primary);
+      background: var(--room-soft);
+      color: var(--room-primary);
+    }
+
     .call-banner {
-      background: var(--primary);
+      background: var(--room-primary);
       color: #fff;
       padding: 10px 16px;
       display: flex;
@@ -671,6 +725,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
@@ -686,43 +741,26 @@
       position: relative;
     }
 
-    .msg-row.new-anim {
-      animation: popIn 0.2s ease;
-    }
-
+    .msg-row.new-anim { animation: popIn 0.2s ease; }
     .msg-row.me { justify-content: flex-end; }
     .msg-row.them { justify-content: flex-start; }
 
-    .msg-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .msg-actions { display: flex; flex-direction: column; gap: 2px; }
 
     .reply-trigger {
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-size: 13px;
+      color: var(--room-muted);
+      font-size: 12px;
       cursor: pointer;
-      padding: 3px 6px;
+      padding: 2px 5px;
       border-radius: 8px;
       opacity: 0.78;
     }
+    .reply-trigger:hover { background: var(--room-soft); color: var(--room-primary); opacity: 1; }
+    .reply-trigger.del-btn:hover { background: rgba(220, 38, 38, 0.12); color: var(--danger); }
 
-    .reply-trigger:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-      opacity: 1;
-    }
-
-    .msg-col {
-      max-width: 78%;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
+    .msg-col { max-width: 78%; display: flex; flex-direction: column; position: relative; }
     .msg-row.me .msg-col { align-items: flex-end; }
     .msg-row.them .msg-col { align-items: flex-start; }
 
@@ -735,17 +773,19 @@
     }
 
     .bubble.me {
-      background: var(--primary);
+      background: var(--room-primary);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
 
     .bubble.them {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--room-card);
+      color: var(--room-text);
+      border: 1px solid var(--room-border);
       border-bottom-left-radius: 4px;
     }
+
+    .bubble.deleted-msg { font-style: italic; opacity: 0.72; font-size: 13px; }
 
     .bubble-img {
       width: 100%;
@@ -780,8 +820,8 @@
     .reaction-picker {
       display: inline-flex;
       gap: 4px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--room-card);
+      border: 1px solid var(--room-border);
       border-radius: 999px;
       padding: 4px 8px;
       margin-top: 5px;
@@ -796,19 +836,9 @@
       cursor: pointer;
       padding: 2px 4px;
       border-radius: 50%;
-      transition: transform 0.14s ease, background-color 0.14s ease;
-    }
-    .reaction-choice:hover {
-      transform: scale(1.25);
-      background: var(--primary-soft);
     }
 
-    .reactions-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
-    }
+    .reactions-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 
     .react-badge {
       display: inline-flex;
@@ -818,22 +848,21 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--room-card);
+      color: var(--room-text);
+      border: 1px solid var(--room-border);
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     .react-badge.mine {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--room-soft);
+      border-color: var(--room-primary);
+      color: var(--room-primary);
     }
 
     .attach-preview-bar, .reply-bar {
-      background: var(--primary-soft);
-      border-top: 1px solid var(--border);
+      background: var(--room-soft);
+      border-top: 1px solid var(--room-border);
       padding: 8px 12px;
       display: flex;
       align-items: center;
@@ -848,11 +877,11 @@
       height: 42px;
       border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid var(--room-border);
     }
 
     .msg-form {
-      background: var(--card);
+      background: var(--room-card);
       padding: 8px 10px 10px;
       display: flex;
       align-items: center;
@@ -860,7 +889,14 @@
       flex-shrink: 0;
     }
 
-    .msg-form .input { flex: 1; margin: 0; border-radius: 18px; }
+    .msg-form .input {
+      flex: 1;
+      margin: 0;
+      border-radius: 18px;
+      background: var(--room-card);
+      color: var(--room-text);
+      border-color: var(--room-border);
+    }
 
     .modal-overlay {
       position: absolute;
@@ -898,6 +934,45 @@
       object-fit: contain;
     }
 
+    .story-interact-box {
+      background: #111827;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .story-quick-emojis { display: flex; justify-content: space-around; gap: 6px; }
+
+    .story-emoji-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-reply-form { display: flex; align-items: center; gap: 8px; }
+
+    .story-reply-input {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+
     .seen-panel {
       background: #111827;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -919,23 +994,23 @@
 
     .profile-box {
       text-align: center;
-      background: var(--card);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px 16px;
     }
 
+    /* Black background for Profile Private ID box */
     .id-box {
       margin: 14px auto;
       padding: 14px 18px;
       border-radius: 14px;
-      border: 1px dashed var(--primary);
-      background: var(--primary-soft);
+      border: 1px solid #0f172a;
+      background: #0f172a;
       max-width: 280px;
     }
-
-    .id-box .label { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .id-box .value { font-size: 26px; font-weight: 800; color: var(--primary); letter-spacing: 2px; margin-top: 4px; }
+    .id-box .label { font-size: 11px; font-weight: 700; color: #cbd5e1; }
+    .id-box .value { font-size: 26px; font-weight: 800; color: #ffffff; letter-spacing: 2px; margin-top: 4px; }
 
     .setting-row {
       display: flex;
@@ -948,46 +1023,13 @@
     }
     .setting-row:last-child { border-bottom: none; }
 
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .theme-chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 9px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .theme-chip.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
-      background: var(--card);
+      background: #ffffff;
       padding: 6px 4px;
       flex-shrink: 0;
     }
@@ -1168,9 +1210,10 @@
         </div>
 
         <div class="card" style="margin-bottom: 14px;">
-          <h3 style="font-size: 15px; margin-bottom: 2px;">Choose Theme (7 Themes)</h3>
-          <p style="font-size: 12px; color: var(--muted);">Tap any theme to apply immediately.</p>
-          <div id="themeGrid" class="theme-grid"></div>
+          <h3 style="font-size: 15px; margin-bottom: 4px;">Inbox Chat Themes</h3>
+          <p style="font-size: 12px; color: var(--muted); line-height: 1.45;">
+            App background stays white and IDs stay black. Open any chat inbox and tap <b>🎨</b> to change that chat's theme for both you and your friend.
+          </p>
         </div>
 
         <button class="btn btn-outline" style="width: 100%; color: var(--danger);" type="button" onclick="window.logoutUser()">
@@ -1178,8 +1221,8 @@
         </button>
       </div>
 
-      <!-- CONVERSATION VIEW -->
-      <div id="conversationView" class="conversation-view hidden">
+      <!-- CONVERSATION VIEW (Per-Chat Shared Theme) -->
+      <div id="conversationView" class="conversation-view hidden" data-chat-theme="default">
         <div class="conv-header">
           <div class="conv-left">
             <button class="icon-btn" type="button" onclick="window.closeConversation()">←</button>
@@ -1193,10 +1236,13 @@
             </div>
           </div>
           <div style="display: flex; gap: 6px;">
+            <button class="icon-btn" type="button" title="Chat Theme" onclick="window.toggleRoomThemePicker()">🎨</button>
             <button class="icon-btn" type="button" onclick="window.startCall('Voice')">📞</button>
             <button class="icon-btn" type="button" onclick="window.startCall('Video')">🎥</button>
           </div>
         </div>
+
+        <div id="roomThemePicker" class="theme-picker-bar hidden"></div>
 
         <div id="livePresenceBar" class="live-presence-bar">
           <span class="presence-pill">
@@ -1215,8 +1261,8 @@
 
         <div id="replyBar" class="reply-bar hidden">
           <div style="min-width: 0;">
-            <div style="font-weight: 700; color: var(--primary);" id="replyToName">Replying to</div>
-            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted);" id="replyToText"></div>
+            <div style="font-weight: 700; color: var(--room-primary);" id="replyToName">Replying to</div>
+            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--room-muted);" id="replyToText"></div>
           </div>
           <button class="btn btn-sm btn-outline" type="button" onclick="window.cancelReply()">✕</button>
         </div>
@@ -1224,7 +1270,7 @@
         <div id="attachPreviewBar" class="attach-preview-bar hidden">
           <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
             <img id="attachThumb" class="attach-thumb" alt="Selected photo" />
-            <span style="font-weight: 600; color: var(--primary);">Photo ready to send</span>
+            <span style="font-weight: 600; color: var(--room-primary);">Photo ready to send</span>
           </div>
           <button class="btn btn-sm btn-outline" type="button" onclick="window.clearAttachedPhoto()">✕</button>
         </div>
@@ -1279,6 +1325,26 @@
         </div>
 
         <div id="storyMediaStage" class="story-media-stage"></div>
+
+        <div id="storyInteractBox" class="story-interact-box hidden">
+          <div class="story-quick-emojis">
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('❤️')">❤️</button>
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('😂')">😂</button>
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('😮')">😮</button>
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('👍')">👍</button>
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('🔥')">🔥</button>
+            <button type="button" class="story-emoji-btn" onclick="window.sendStoryReaction('😢')">😢</button>
+          </div>
+          <form class="story-reply-form" onsubmit="window.sendStoryReply(event)">
+            <input
+              id="storyReplyInput"
+              class="story-reply-input"
+              type="text"
+              placeholder="Reply to story..."
+            />
+            <button class="btn btn-sm" style="background:var(--primary);color:#fff;border-radius:999px;padding:9px 14px;" type="submit">Send</button>
+          </form>
+        </div>
 
         <div id="storySeenPanel" class="seen-panel hidden">
           <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #93c5fd;">
@@ -1348,14 +1414,15 @@
     const MAX_STORY_DATA_CHARS = 880000;
     const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
 
-    const THEMES = [
-      { id: "default", name: "Classic Blue", color: "#2563eb" },
-      { id: "ocean", name: "Ocean Sky", color: "#0284c7" },
-      { id: "emerald", name: "Emerald Mint", color: "#059669" },
-      { id: "purple", name: "Royal Purple", color: "#7c3aed" },
-      { id: "coral", name: "Sunset Coral", color: "#ea580c" },
-      { id: "rose", name: "Rose Blossom", color: "#e11d48" },
-      { id: "midnight", name: "Midnight Dark", color: "#3b82f6" }
+    const ROOM_THEMES = [
+      { id: "default", name: "Default", color: "#2563eb" },
+      { id: "ocean", name: "Ocean", color: "#0284c7" },
+      { id: "emerald", name: "Emerald", color: "#059669" },
+      { id: "purple", name: "Purple", color: "#7c3aed" },
+      { id: "coral", name: "Coral", color: "#ea580c" },
+      { id: "rose", name: "Rose", color: "#e11d48" },
+      { id: "indigo", name: "Indigo", color: "#4f46e5" },
+      { id: "midnight", name: "Midnight", color: "#0f172a" }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -1378,8 +1445,10 @@
     let lastMessageMap = {};
     let storiesMap = {};
     let activePeer = null;
+    let activeRoomTheme = "default";
     let activeStoryOwnerDigits = null;
     let replyTarget = null;
+    let editingMsgId = null;
     let openReactionMsgId = null;
     let attachedPhotoDataUrl = "";
     let pendingPhotoDataUrl = "";
@@ -1393,6 +1462,7 @@
 
     let unsubContacts = null;
     let unsubMessages = null;
+    let unsubRoomMeta = null;
     let unsubStories = null;
     let peerProfileUnsubs = {};
     let lastMsgUnsubs = {};
@@ -1421,10 +1491,10 @@
       try {
         const raw = localStorage.getItem(PREFS_KEY);
         return raw
-          ? { activeStatus: true, bubbleSound: true, theme: "default", ...JSON.parse(raw) }
-          : { activeStatus: true, bubbleSound: true, theme: "default" };
+          ? { activeStatus: true, bubbleSound: true, ...JSON.parse(raw) }
+          : { activeStatus: true, bubbleSound: true };
       } catch {
-        return { activeStatus: true, bubbleSound: true, theme: "default" };
+        return { activeStatus: true, bubbleSound: true };
       }
     }
 
@@ -1432,26 +1502,23 @@
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
     }
 
-    function applyTheme(themeId) {
-      prefs.theme = themeId || "default";
-      savePrefs();
-      if (prefs.theme === "default") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", prefs.theme);
-      }
-      renderThemeGrid();
+    function applyRoomTheme(themeId) {
+      const valid = ROOM_THEMES.some((t) => t.id === themeId) ? themeId : "default";
+      activeRoomTheme = valid;
+      const convEl = document.getElementById("conversationView");
+      if (convEl) convEl.setAttribute("data-chat-theme", valid);
+      renderRoomThemePicker();
     }
 
-    function renderThemeGrid() {
-      const grid = document.getElementById("themeGrid");
-      if (!grid) return;
-      grid.innerHTML = THEMES.map(
+    function renderRoomThemePicker() {
+      const bar = document.getElementById("roomThemePicker");
+      if (!bar) return;
+      bar.innerHTML = ROOM_THEMES.map(
         (t) => `
           <button
             type="button"
-            class="theme-chip ${prefs.theme === t.id ? "active" : ""}"
-            onclick="window.selectTheme('${t.id}')"
+            class="room-theme-chip ${activeRoomTheme === t.id ? "active" : ""}"
+            onclick="window.selectRoomTheme('${t.id}')"
           >
             <span class="swatch" style="background:${t.color}"></span>
             <span>${t.name}</span>
@@ -1460,8 +1527,26 @@
       ).join("");
     }
 
-    window.selectTheme = function (themeId) {
-      applyTheme(themeId);
+    window.toggleRoomThemePicker = function () {
+      const bar = document.getElementById("roomThemePicker");
+      if (!bar) return;
+      renderRoomThemePicker();
+      bar.classList.toggle("hidden");
+    };
+
+    window.selectRoomTheme = async function (themeId) {
+      applyRoomTheme(themeId);
+      if (!currentUser || !activePeer) return;
+      const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
+      await setDoc(
+        doc(db, "lifeline_rooms", room),
+        {
+          theme: activeRoomTheme,
+          themeUpdatedBy: currentUser.privateIdDigits,
+          themeUpdatedAt: Date.now()
+        },
+        { merge: true }
+      ).catch(() => {});
     };
 
     window.toggleActiveStatus = async function (enabled) {
@@ -1531,13 +1616,9 @@
           }
         }
 
-        if (interactive) {
-          alert("নোটিফিকেশন অ্যালার্ট চালু হয়েছে!");
-        }
+        if (interactive) alert("নোটিফিকেশন অ্যালার্ট চালু হয়েছে!");
       } catch (err) {
-        if (interactive) {
-          alert(`নোটিফিকেশন সেটআপে সমস্যা: ${err.message || err}`);
-        }
+        if (interactive) alert(`নোটিফিকেশন সেটআপে সমস্যা: ${err.message || err}`);
       }
     }
 
@@ -1667,10 +1748,7 @@
       }
 
       const idDigits = await generateUniquePrivateId();
-      const displayName =
-        customName ||
-        fbUser.displayName ||
-        (email ? email.split("@")[0] : "User");
+      const displayName = customName || fbUser.displayName || (email ? email.split("@")[0] : "User");
 
       const userObj = {
         uid,
@@ -1761,7 +1839,6 @@
       document.getElementById("topbarPrivateId").textContent = `ID: ${currentUser.privateId}`;
       document.getElementById("setActiveStatus").checked = Boolean(prefs.activeStatus);
       document.getElementById("setBubbleSound").checked = Boolean(prefs.bubbleSound);
-      renderThemeGrid();
       syncViewportHeight();
 
       if (!appInitialized) {
@@ -1791,6 +1868,7 @@
       await signOut(auth).catch(() => {});
       if (unsubContacts) unsubContacts();
       if (unsubMessages) unsubMessages();
+      if (unsubRoomMeta) unsubRoomMeta();
       if (unsubStories) unsubStories();
       Object.values(peerProfileUnsubs).forEach((fn) => fn && fn());
       Object.values(lastMsgUnsubs).forEach((fn) => fn && fn());
@@ -1872,9 +1950,7 @@
       for (const id of expiredIds) {
         delete storiesMap[id];
         await deleteDoc(doc(db, "lifeline_stories", id)).catch(() => {});
-        if (activeStoryOwnerDigits === id) {
-          window.closeStoryModal();
-        }
+        if (activeStoryOwnerDigits === id) window.closeStoryModal();
       }
     }
 
@@ -1888,11 +1964,8 @@
 
         snap.docs.forEach((d) => {
           const data = d.data();
-          if (isStoryExpired(data)) {
-            expiredDocs.push(d.id);
-          } else {
-            nextMap[d.id] = data;
-          }
+          if (isStoryExpired(data)) expiredDocs.push(d.id);
+          else nextMap[d.id] = data;
         });
 
         storiesMap = nextMap;
@@ -2020,11 +2093,8 @@
           window.openStory(currentUser.privateIdDigits);
         };
 
-        if (isVideo) {
-          await saveStoryPayload(rawData);
-        } else {
-          compressStoryImage(rawData, saveStoryPayload);
-        }
+        if (isVideo) await saveStoryPayload(rawData);
+        else compressStoryImage(rawData, saveStoryPayload);
       };
       reader.readAsDataURL(file);
     };
@@ -2040,6 +2110,8 @@
       }
 
       activeStoryOwnerDigits = ownerDigits;
+      const replyInput = document.getElementById("storyReplyInput");
+      if (replyInput) replyInput.value = "";
 
       if (ownerDigits !== currentUser.privateIdDigits) {
         await updateDoc(doc(db, "lifeline_stories", ownerDigits), {
@@ -2069,15 +2141,14 @@
       document.getElementById("storyTimeText").textContent = getRemainingHoursLabel(story);
 
       const stage = document.getElementById("storyMediaStage");
-      if (story.mediaType === "video") {
-        stage.innerHTML = `<video src="${story.mediaData}" controls autoplay loop playsinline></video>`;
-      } else {
-        stage.innerHTML = `<img src="${story.mediaData}" alt="Story" />`;
-      }
+      stage.innerHTML = story.mediaType === "video"
+        ? `<video src="${story.mediaData}" controls autoplay loop playsinline></video>`
+        : `<img src="${story.mediaData}" alt="Story" />`;
 
       const isMine = ownerDigits === currentUser.privateIdDigits;
       document.getElementById("deleteMyStoryBtn").classList.toggle("hidden", !isMine);
       document.getElementById("addNewStoryBtn").classList.toggle("hidden", !isMine);
+      document.getElementById("storyInteractBox").classList.toggle("hidden", isMine);
 
       const seenPanel = document.getElementById("storySeenPanel");
       seenPanel.classList.toggle("hidden", !isMine);
@@ -2111,6 +2182,69 @@
       }
     }
 
+    async function sendStoryMessageToOwner(textContent) {
+      if (!currentUser || !activeStoryOwnerDigits || activeStoryOwnerDigits === currentUser.privateIdDigits) return;
+      const ownerDigits = activeStoryOwnerDigits;
+      const story = storiesMap[ownerDigits];
+      const prof = peerProfilesMap[ownerDigits] || {};
+      const ownerName = prof.name || story?.ownerName || formatPrivateId(ownerDigits);
+
+      const room = getRoomId(currentUser.privateIdDigits, ownerDigits);
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const createdAtMs = Date.now();
+
+      const quote = {
+        id: `story_${ownerDigits}`,
+        senderName: `${ownerName}'s Story`,
+        text: story?.mediaType === "video" ? "🎥 Story Video" : "🖼️ Story Photo"
+      };
+
+      lastMessageMap[ownerDigits] = {
+        senderDigits: currentUser.privateIdDigits,
+        senderName: currentUser.name,
+        text: textContent,
+        imageData: "",
+        time,
+        createdAt: createdAtMs
+      };
+      window.renderChats();
+
+      await addDoc(collection(db, "lifeline_rooms", room, "messages"), {
+        senderDigits: currentUser.privateIdDigits,
+        senderName: currentUser.name,
+        text: textContent,
+        imageData: "",
+        time,
+        seen: false,
+        edited: false,
+        deleted: false,
+        reactions: {},
+        replyTo: quote,
+        createdAt: createdAtMs,
+        serverTs: serverTimestamp()
+      });
+    }
+
+    window.sendStoryReaction = async function (emoji) {
+      if (!emoji) return;
+      const ownerDigits = activeStoryOwnerDigits;
+      await sendStoryMessageToOwner(`Reacted ${emoji} to your story`);
+      window.closeStoryModal();
+      if (ownerDigits) window.openConversation(ownerDigits);
+    };
+
+    window.sendStoryReply = async function (e) {
+      e.preventDefault();
+      const input = document.getElementById("storyReplyInput");
+      const text = (input?.value || "").trim();
+      if (!text) return;
+      const ownerDigits = activeStoryOwnerDigits;
+      input.value = "";
+      await sendStoryMessageToOwner(text);
+      window.closeStoryModal();
+      if (ownerDigits) window.openConversation(ownerDigits);
+    };
+
     window.deleteMyStory = async function () {
       if (!currentUser) return;
       await deleteDoc(doc(db, "lifeline_stories", currentUser.privateIdDigits)).catch(() => {});
@@ -2122,6 +2256,7 @@
     window.closeStoryModal = function () {
       activeStoryOwnerDigits = null;
       document.getElementById("storyMediaStage").innerHTML = "";
+      document.getElementById("storyInteractBox").classList.add("hidden");
       document.getElementById("storyModal").classList.add("hidden");
     };
 
@@ -2133,7 +2268,6 @@
         document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
       });
       if (tab === "profile") renderProfile();
-      if (tab === "settings") renderThemeGrid();
     };
 
     window.clearSearch = function () {
@@ -2163,7 +2297,7 @@
 
       const container = document.getElementById("chatList");
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">No friends connected yet. Share your Private ID <b>${escapeHtml(currentUser?.privateId || "")}</b> or add a friend in <b>Contacts</b>.</div>`;
+        container.innerHTML = `<div class="empty-state">No friends connected yet. Share your Private ID <span class="id-pill-inline">${escapeHtml(currentUser?.privateId || "")}</span> or add a friend in <b>Contacts</b>.</div>`;
         return;
       }
 
@@ -2182,7 +2316,9 @@
             !lastMsg.seen;
 
           const msgLabel = lastMsg
-            ? (lastMsg.text ? lastMsg.text : (lastMsg.imageData ? "📷 Photo" : ""))
+            ? (lastMsg.deleted
+                ? "🚫 This message was deleted"
+                : (lastMsg.text ? lastMsg.text : (lastMsg.imageData ? "📷 Photo" : "")))
             : "";
 
           return `
@@ -2197,7 +2333,7 @@
                     <span>${escapeHtml(displayName)}</span>
                     ${isIncomingUnseen ? '<span class="unseen-badge">NEW MSG</span>' : ""}
                   </div>
-                  <div class="row-id-line">ID: ${escapeHtml(c.privateId)}</div>
+                  <div class="row-id-line"><span class="id-pill-inline">ID: ${escapeHtml(c.privateId)}</span></div>
                   ${
                     isTypingHere
                       ? `<div class="row-sub typing-label">typing...</div>`
@@ -2295,7 +2431,7 @@
                 <div class="avatar">${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" />` : getInitials(displayName)}</div>
                 <div class="row-main">
                   <div class="row-name">${escapeHtml(displayName)}</div>
-                  <div class="row-sub">ID: ${escapeHtml(c.privateId)}</div>
+                  <div class="row-sub"><span class="id-pill-inline">ID: ${escapeHtml(c.privateId)}</span></div>
                 </div>
                 <button class="btn btn-outline btn-sm" type="button" onclick="event.stopPropagation(); window.openConversation('${c.privateIdDigits}')">Chat</button>
               </div>
@@ -2315,7 +2451,7 @@
 
       setAvatarContent(document.getElementById("convAvatar"), displayName, photoUrl);
       document.getElementById("convTitle").textContent = displayName;
-      document.getElementById("convSubtitle").textContent = `ID: ${activePeer.privateId}`;
+      document.getElementById("convSubtitle").innerHTML = `<span class="id-pill-inline">ID: ${escapeHtml(activePeer.privateId)}</span>`;
       document.getElementById("convOnlineDot").classList.toggle("hidden", !isOnline);
 
       const dot = document.getElementById("barStatusDot");
@@ -2345,7 +2481,10 @@
       };
       activePeer = contact;
       openReactionMsgId = null;
+      editingMsgId = null;
       renderedMessageIds = new Set();
+      document.getElementById("roomThemePicker").classList.add("hidden");
+      applyRoomTheme("default");
       subscribeToPeerProfile(peerDigits);
       updateConversationHeaderStatus();
 
@@ -2356,13 +2495,24 @@
 
       window.cancelReply();
       window.clearAttachedPhoto();
+      document.getElementById("messageInput").value = "";
       document.getElementById("callBanner").classList.add("hidden");
       document.getElementById("messagesArea").innerHTML = "";
       document.getElementById("conversationView").classList.remove("hidden");
       syncViewportHeight();
 
+      if (unsubRoomMeta) unsubRoomMeta();
       if (unsubMessages) unsubMessages();
+
       const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
+      const roomDocRef = doc(db, "lifeline_rooms", room);
+
+      unsubRoomMeta = onSnapshot(roomDocRef, (snap) => {
+        if (!snap.exists()) return;
+        const theme = snap.data()?.theme || "default";
+        applyRoomTheme(theme);
+      });
+
       const msgsQuery = query(
         collection(db, "lifeline_rooms", room, "messages"),
         orderBy("createdAt", "asc")
@@ -2398,7 +2548,7 @@
           window.renderChats();
         }
 
-        if (latestIncoming) {
+        if (latestIncoming && !latestIncoming.deleted) {
           playBubbleSound();
           if (document.hidden) {
             showBrowserNotification(
@@ -2412,6 +2562,44 @@
       });
     };
 
+    window.startEditMessage = function (msgId) {
+      const msg = currentMessagesCache.find((x) => x.id === msgId);
+      if (!msg || msg.senderDigits !== currentUser.privateIdDigits || msg.deleted) return;
+
+      window.cancelReply();
+      window.clearAttachedPhoto();
+      editingMsgId = msgId;
+
+      const input = document.getElementById("messageInput");
+      input.value = msg.text || "";
+      input.focus();
+
+      document.getElementById("replyToName").textContent = "Editing message";
+      document.getElementById("replyToText").textContent = msg.text || "";
+      document.getElementById("replyBar").classList.remove("hidden");
+    };
+
+    window.deleteMessageForEveryone = async function (msgId) {
+      if (!activePeer || !currentUser) return;
+      const msg = currentMessagesCache.find((x) => x.id === msgId);
+      if (!msg || msg.deleted) return;
+
+      if (editingMsgId === msgId) {
+        editingMsgId = null;
+        document.getElementById("messageInput").value = "";
+        document.getElementById("replyBar").classList.add("hidden");
+      }
+
+      const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
+      await updateDoc(doc(db, "lifeline_rooms", room, "messages", msgId), {
+        text: "",
+        imageData: "",
+        reactions: {},
+        deleted: true,
+        edited: false
+      }).catch(() => {});
+    };
+
     window.toggleReactionPicker = function (msgId) {
       openReactionMsgId = openReactionMsgId === msgId ? null : msgId;
       renderMessages();
@@ -2420,16 +2608,13 @@
     window.toggleMessageReaction = async function (msgId, emoji) {
       if (!activePeer || !currentUser) return;
       const msg = currentMessagesCache.find((x) => x.id === msgId);
-      if (!msg) return;
+      if (!msg || msg.deleted) return;
 
       const myDigits = currentUser.privateIdDigits;
       const currentMap = { ...(msg.reactions || {}) };
 
-      if (currentMap[myDigits] === emoji) {
-        delete currentMap[myDigits];
-      } else {
-        currentMap[myDigits] = emoji;
-      }
+      if (currentMap[myDigits] === emoji) delete currentMap[myDigits];
+      else currentMap[myDigits] = emoji;
 
       openReactionMsgId = null;
       msg.reactions = currentMap;
@@ -2442,6 +2627,7 @@
     };
 
     function buildReactionsHtml(msg) {
+      if (msg.deleted) return "";
       const reactionsObj = msg.reactions || {};
       const counts = {};
       let myEmoji = "";
@@ -2449,53 +2635,36 @@
       Object.entries(reactionsObj).forEach(([userDigits, emoji]) => {
         if (!emoji) return;
         counts[emoji] = (counts[emoji] || 0) + 1;
-        if (userDigits === currentUser.privateIdDigits) {
-          myEmoji = emoji;
-        }
+        if (userDigits === currentUser.privateIdDigits) myEmoji = emoji;
       });
 
       const badges = Object.entries(counts)
-        .map(([emoji, count]) => {
-          const isMine = myEmoji === emoji;
-          return `
-            <button
-              type="button"
-              class="react-badge ${isMine ? "mine" : ""}"
-              onclick="window.toggleMessageReaction('${msg.id}', '${emoji}')"
-            >
-              <span>${emoji}</span>
-              <span>${count}</span>
-            </button>
-          `;
-        })
+        .map(([emoji, count]) => `
+          <button type="button" class="react-badge ${myEmoji === emoji ? "mine" : ""}" onclick="window.toggleMessageReaction('${msg.id}', '${emoji}')">
+            <span>${emoji}</span><span>${count}</span>
+          </button>
+        `)
         .join("");
 
-      const picker =
-        openReactionMsgId === msg.id
-          ? `
-            <div class="reaction-picker">
-              ${REACTION_EMOJIS.map(
-                (em) => `
-                  <button
-                    type="button"
-                    class="reaction-choice"
-                    onclick="window.toggleMessageReaction('${msg.id}', '${em}')"
-                  >${em}</button>
-                `
-              ).join("")}
-            </div>
-          `
-          : "";
+      const picker = openReactionMsgId === msg.id
+        ? `<div class="reaction-picker">${REACTION_EMOJIS.map((em) => `<button type="button" class="reaction-choice" onclick="window.toggleMessageReaction('${msg.id}', '${em}')">${em}</button>`).join("")}</div>`
+        : "";
 
-      return `
-        ${badges ? `<div class="reactions-badges">${badges}</div>` : ""}
-        ${picker}
-      `;
+      return `${badges ? `<div class="reactions-badges">${badges}</div>` : ""}${picker}`;
     }
 
-    function buildMessageRowHtml(m, animateNew) {
-      const isMe = m.senderDigits === currentUser.privateIdDigits;
+    function renderBubbleBody(m, isMe) {
+      if (m.deleted) {
+        return `
+          <div class="bubble ${isMe ? "me" : "them"} deleted-msg">
+            <div>🚫 This message was deleted</div>
+            <div class="bubble-meta">${escapeHtml(m.time || "")}</div>
+          </div>
+        `;
+      }
+
       const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
+      const editedText = m.edited ? " • edited" : "";
       const replyHtml = m.replyTo
         ? `<div class="quoted-box"><b>${escapeHtml(m.replyTo.senderName || "Reply")}:</b> ${escapeHtml(m.replyTo.text || "")}</div>`
         : "";
@@ -2503,23 +2672,35 @@
         ? `<img class="bubble-img" src="${m.imageData}" alt="Photo" onclick="window.openImagePreview('${m.id}')" />`
         : "";
 
-      const actionsHtml = `
-        <div class="msg-actions">
-          <button class="reply-trigger" type="button" title="React" onclick="window.toggleReactionPicker('${m.id}')">😊</button>
-          <button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>
+      return `
+        <div class="bubble ${isMe ? "me" : "them"}">
+          ${replyHtml}
+          ${imgHtml}
+          ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+          <div class="bubble-meta">${escapeHtml(m.time || "")}${editedText}${seenText}</div>
         </div>
       `;
+    }
+
+    function buildMessageRowHtml(m, animateNew) {
+      const isMe = m.senderDigits === currentUser.privateIdDigits;
+      let actionsHtml = "";
+      if (!m.deleted) {
+        actionsHtml = `
+          <div class="msg-actions">
+            <button class="reply-trigger" type="button" title="React" onclick="window.toggleReactionPicker('${m.id}')">😊</button>
+            <button class="reply-trigger" type="button" title="Reply" onclick="window.setReply('${m.id}')">↩</button>
+            ${isMe && m.text ? `<button class="reply-trigger" type="button" title="Edit" onclick="window.startEditMessage('${m.id}')">✏️</button>` : ""}
+            ${isMe ? `<button class="reply-trigger del-btn" type="button" title="Delete for everyone" onclick="window.deleteMessageForEveryone('${m.id}')">🗑️</button>` : ""}
+          </div>
+        `;
+      }
 
       return `
         <div id="msg-row-${m.id}" class="msg-row ${isMe ? "me" : "them"} ${animateNew ? "new-anim" : ""}">
           ${isMe ? actionsHtml : ""}
           <div class="msg-col">
-            <div class="bubble ${isMe ? "me" : "them"}">
-              ${replyHtml}
-              ${imgHtml}
-              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
-              <div class="bubble-meta">${escapeHtml(m.time || "")}${seenText}</div>
-            </div>
+            <div id="bubble-wrap-${m.id}">${renderBubbleBody(m, isMe)}</div>
             <div id="react-wrap-${m.id}">${buildReactionsHtml(m)}</div>
           </div>
           ${!isMe ? actionsHtml : ""}
@@ -2542,6 +2723,7 @@
 
       let addedAny = false;
       for (const m of currentMessagesCache) {
+        const isMe = m.senderDigits === currentUser.privateIdDigits;
         const existingRow = document.getElementById(`msg-row-${m.id}`);
         if (!existingRow) {
           const isNewAfterInitial = renderedMessageIds.size > 0;
@@ -2549,36 +2731,30 @@
           renderedMessageIds.add(m.id);
           addedAny = true;
         } else {
-          const metaEl = existingRow.querySelector(".bubble-meta");
-          if (metaEl) {
-            const isMe = m.senderDigits === currentUser.privateIdDigits;
-            const seenText = isMe ? (m.seen ? " • Seen ✓✓" : " • Sent ✓") : "";
-            const nextMeta = `${m.time || ""}${seenText}`;
-            if (metaEl.textContent !== nextMeta) {
-              metaEl.textContent = nextMeta;
-            }
-          }
+          const bubbleWrap = document.getElementById(`bubble-wrap-${m.id}`);
+          if (bubbleWrap) bubbleWrap.innerHTML = renderBubbleBody(m, isMe);
           const reactWrap = document.getElementById(`react-wrap-${m.id}`);
-          if (reactWrap) {
-            reactWrap.innerHTML = buildReactionsHtml(m);
+          if (reactWrap) reactWrap.innerHTML = buildReactionsHtml(m);
+          if (m.deleted) {
+            const acts = existingRow.querySelector(".msg-actions");
+            if (acts) acts.remove();
           }
         }
       }
 
-      if (addedAny) {
-        area.scrollTop = area.scrollHeight;
-      }
+      if (addedAny) area.scrollTop = area.scrollHeight;
     }
 
     window.openImagePreview = function (msgId) {
       const msg = currentMessagesCache.find((x) => x.id === msgId);
-      if (!msg?.imageData) return;
+      if (!msg?.imageData || msg.deleted) return;
       activeStoryOwnerDigits = null;
       document.getElementById("storyAuthorAvatar").textContent = "📷";
       document.getElementById("storyAuthorName").textContent = msg.senderName || "Photo";
       document.getElementById("storyTimeText").textContent = msg.time || "";
       document.getElementById("deleteMyStoryBtn").classList.add("hidden");
       document.getElementById("addNewStoryBtn").classList.add("hidden");
+      document.getElementById("storyInteractBox").classList.add("hidden");
       document.getElementById("storySeenPanel").classList.add("hidden");
       document.getElementById("storyMediaStage").innerHTML = `<img src="${msg.imageData}" alt="Full photo" />`;
       document.getElementById("storyModal").classList.remove("hidden");
@@ -2623,7 +2799,8 @@
 
     window.setReply = function (msgId) {
       const found = currentMessagesCache.find((x) => x.id === msgId);
-      if (!found) return;
+      if (!found || found.deleted) return;
+      editingMsgId = null;
       replyTarget = {
         id: found.id,
         text: found.text || (found.imageData ? "[Photo]" : ""),
@@ -2637,6 +2814,10 @@
 
     window.cancelReply = function () {
       replyTarget = null;
+      if (editingMsgId) {
+        editingMsgId = null;
+        document.getElementById("messageInput").value = "";
+      }
       document.getElementById("replyBar").classList.add("hidden");
     };
 
@@ -2661,8 +2842,11 @@
         }).catch(() => {});
       }
       if (unsubMessages) unsubMessages();
+      if (unsubRoomMeta) unsubRoomMeta();
       activePeer = null;
       openReactionMsgId = null;
+      editingMsgId = null;
+      document.getElementById("roomThemePicker").classList.add("hidden");
       window.cancelReply();
       window.clearAttachedPhoto();
       document.getElementById("conversationView").classList.add("hidden");
@@ -2675,9 +2859,25 @@
       const text = input.value.trim();
       const imageData = attachedPhotoDataUrl;
 
-      if ((!text && !imageData) || !activePeer || !currentUser) return;
+      if (!activePeer || !currentUser) return;
 
       const room = getRoomId(currentUser.privateIdDigits, activePeer.privateIdDigits);
+
+      if (editingMsgId) {
+        if (!text) return;
+        const targetId = editingMsgId;
+        input.value = "";
+        window.cancelReply();
+
+        await updateDoc(doc(db, "lifeline_rooms", room, "messages", targetId), {
+          text,
+          edited: true
+        }).catch(() => {});
+        return;
+      }
+
+      if (!text && !imageData) return;
+
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       const attachedReply = replyTarget ? { ...replyTarget } : null;
       const createdAtMs = Date.now();
@@ -2696,6 +2896,8 @@
       };
       window.renderChats();
 
+      await setDoc(doc(db, "lifeline_rooms", room), { theme: activeRoomTheme }, { merge: true }).catch(() => {});
+
       await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits), {
         typingTo: ""
       }).catch(() => {});
@@ -2707,6 +2909,8 @@
         imageData: imageData || "",
         time,
         seen: false,
+        edited: false,
+        deleted: false,
         reactions: {},
         replyTo: attachedReply,
         createdAt: createdAtMs,
@@ -2800,8 +3004,6 @@
       navigator.clipboard?.writeText(currentUser.privateId);
       alert(`Copied Private ID: ${currentUser.privateId}`);
     };
-
-    applyTheme(prefs.theme);
 
     onAuthStateChanged(auth, async (fbUser) => {
       if (fbUser) {
