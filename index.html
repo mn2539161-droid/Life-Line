@@ -250,28 +250,84 @@
     .main-app { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: #ffffff; }
 
     .topbar {
-      padding: 12px 16px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       background: #ffffff;
       flex-shrink: 0;
     }
 
-    .topbar-title { font-size: 18px; font-weight: 800; color: #0f172a; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topbar-title { font-size: 18px; font-weight: 800; color: #0f172a; white-space: nowrap; }
+
+    .top-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .top-nav-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .top-nav-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .top-nav-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
 
     /* Black background for ID chips */
     .id-chip {
       background: #0f172a;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
       border: 1px solid #0f172a;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .view-container {
@@ -282,6 +338,149 @@
       overscroll-behavior: contain;
       padding: 14px 16px 28px;
       background: #ffffff;
+    }
+
+    /* Home Feed */
+    .composer-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .composer-top { display: flex; align-items: flex-start; gap: 10px; }
+    .composer-prompt-box { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .composer-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text);
+      resize: none;
+      outline: none;
+      min-height: 58px;
+    }
+    .composer-textarea:focus { background: #ffffff; border-color: var(--primary); }
+    .composer-photo-preview {
+      position: relative;
+      margin-top: 8px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .composer-photo-preview img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .feed-list { display: flex; flex-direction: column; gap: 12px; }
+    .post-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      animation: popIn 0.2s ease;
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .post-author-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .post-caption {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+    .post-photo {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .post-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 2px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .post-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 8px; }
+    .post-action-btn {
+      border: none;
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .post-action-btn.liked { background: var(--primary-soft); color: var(--primary); }
+
+    .comments-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comment-item { background: #f8fafc; border-radius: 12px; padding: 8px 10px; font-size: 12px; }
+    .comment-author { font-weight: 700; color: var(--text); }
+    .comment-text { color: var(--text); margin-top: 2px; line-height: 1.4; }
+    .comment-meta-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 10px; color: var(--muted); }
+    .link-action { border: none; background: transparent; color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer; padding: 0; }
+    .replies-wrap { margin-top: 6px; margin-left: 14px; padding-left: 10px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .reply-chip { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 6px 9px; font-size: 11px; }
+    .comment-form { display: flex; gap: 6px; margin-top: 4px; }
+    .comment-form .input { padding: 8px 11px; font-size: 12px; border-radius: 999px; }
+
+    /* Notifications */
+    .notif-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .notif-card.unread { border-color: var(--primary); background: var(--primary-soft); }
+    .notif-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
     }
 
     /* Stories Strip */
@@ -1104,8 +1303,72 @@
     <!-- MAIN APP -->
     <div id="mainApp" class="main-app hidden">
       <div class="topbar">
-        <div id="topbarTitle" class="topbar-title">Chats</div>
+        <div class="topbar-left">
+          <div id="topbarTitle" class="topbar-title">Chats</div>
+          <div class="top-nav-group">
+            <!-- Modern Western House SVG Icon -->
+            <button id="topNavHome" class="top-nav-btn" type="button" title="Home Feed" onclick="window.switchTopSection('home')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5.5 9.5V20h13V9.5" />
+                <path d="M10 20v-6h4v6" />
+              </svg>
+            </button>
+            <!-- Messenger Icon -->
+            <button id="topNavMessenger" class="top-nav-btn active" type="button" title="Messenger" onclick="window.switchTopSection('messenger')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.38 2 2 6.13 2 11.7c0 3.18 1.4 6.02 3.6 7.9V22l3.29-1.81c.97.27 2.01.41 3.11.41 5.62 0 10-4.13 10-9.7S17.62 2 12 2zm1 13.06l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/>
+              </svg>
+            </button>
+            <!-- Notification Bell Icon -->
+            <button id="topNavNotifs" class="top-nav-btn" type="button" title="Notifications" onclick="window.switchTopSection('notifications')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="notifBadge" class="nav-badge hidden">0</span>
+            </button>
+          </div>
+        </div>
         <div id="topbarPrivateId" class="id-chip" title="Tap to copy ID" onclick="window.copyMyId()">ID: --- --- ---</div>
+      </div>
+
+      <!-- HOME FEED VIEW -->
+      <div id="view-home" class="view-container hidden">
+        <div class="composer-card">
+          <div class="composer-top">
+            <div id="composerAvatar" class="avatar" style="width: 40px; height: 40px; font-size: 13px;">U</div>
+            <div class="composer-prompt-box">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="composerIdBadge" class="id-pill-inline">ID: --- --- ---</span>
+                <span style="font-size:11px;color:var(--muted);font-weight:600;">Visible to inbox friends</span>
+              </div>
+              <textarea id="postTextInput" class="composer-textarea" rows="2" placeholder="What's your mind?"></textarea>
+            </div>
+          </div>
+
+          <div id="postPhotoPreviewWrap" class="composer-photo-preview hidden">
+            <img id="postPhotoPreviewImg" alt="Post preview" />
+            <button class="btn btn-sm btn-outline" style="position:absolute;top:8px;right:8px;" type="button" onclick="window.clearPostPhoto()">✕</button>
+          </div>
+
+          <div class="composer-actions">
+            <input id="postPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.handlePostPhotoSelect(event)" />
+            <button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('postPhotoInput').click()">🖼️ Add Photo</button>
+            <button id="publishPostBtn" class="btn btn-primary btn-sm" style="width:auto;padding:8px 18px;" type="button" onclick="window.createFeedPost()">Post</button>
+          </div>
+        </div>
+
+        <div id="homeFeedList" class="feed-list"></div>
+      </div>
+
+      <!-- NOTIFICATIONS VIEW -->
+      <div id="view-notifications" class="view-container hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="font-size:15px;font-weight:800;">Activity & Alerts</h3>
+          <button class="btn btn-outline btn-sm" type="button" onclick="window.markAllNotificationsRead()">Mark all read</button>
+        </div>
+        <div id="notificationsList" class="chat-list"></div>
       </div>
 
       <!-- CHATS VIEW -->
@@ -1412,6 +1675,7 @@
     const VAPID_KEY = "BEShmARrc0CV_oGfAYyNlQe4N-9L8k2y2p2hcPIjgnizXkSX2oWgiDZwJ9pnFqNE0LL7CTdV4IACor_-rgUyGwI";
     const STORY_DURATION_MS = 12 * 60 * 60 * 1000;
     const MAX_STORY_DATA_CHARS = 880000;
+    const MAX_POST_PHOTO_CHARS = 580000;
     const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
 
     const ROOM_THEMES = [
@@ -1444,6 +1708,8 @@
     let peerProfilesMap = {};
     let lastMessageMap = {};
     let storiesMap = {};
+    let postsList = [];
+    let notificationsList = [];
     let activePeer = null;
     let activeRoomTheme = "default";
     let activeStoryOwnerDigits = null;
@@ -1452,11 +1718,15 @@
     let openReactionMsgId = null;
     let attachedPhotoDataUrl = "";
     let pendingPhotoDataUrl = "";
+    let pendingPostPhotoDataUrl = "";
+    let activeReplyCommentKey = null;
 
     let currentMessagesCache = [];
     let renderedMessageIds = new Set();
     let knownIncomingIds = new Set();
     let initialSnapshotLoaded = false;
+    let initialNotifLoaded = false;
+    let knownNotifIds = new Set();
     let typingTimeout = null;
     let storyCleanupInterval = null;
 
@@ -1464,6 +1734,8 @@
     let unsubMessages = null;
     let unsubRoomMeta = null;
     let unsubStories = null;
+    let unsubPosts = null;
+    let unsubNotifications = null;
     let peerProfileUnsubs = {};
     let lastMsgUnsubs = {};
 
@@ -1691,6 +1963,35 @@
       }
     }
 
+    function setTopNavActive(section) {
+      document.getElementById("topNavHome")?.classList.toggle("active", section === "home");
+      document.getElementById("topNavMessenger")?.classList.toggle("active", section === "messenger");
+      document.getElementById("topNavNotifs")?.classList.toggle("active", section === "notifications");
+    }
+
+    function showOnlyView(viewId, titleText) {
+      document.getElementById("topbarTitle").textContent = titleText;
+      ["home", "notifications", "chats", "contacts", "profile", "settings"].forEach((v) => {
+        document.getElementById(`view-${v}`)?.classList.toggle("hidden", `view-${v}` !== viewId);
+      });
+      ["chats", "contacts", "profile", "settings"].forEach((t) => {
+        document.getElementById(`nav-${t}`)?.classList.toggle("active", viewId === `view-${t}`);
+      });
+    }
+
+    window.switchTopSection = function (section) {
+      setTopNavActive(section);
+      if (section === "home") {
+        showOnlyView("view-home", "Home");
+        renderHomeFeed();
+      } else if (section === "notifications") {
+        showOnlyView("view-notifications", "Alerts");
+        renderNotifications();
+      } else {
+        showOnlyView("view-chats", "Chats");
+      }
+    };
+
     window.switchAuthTab = function (mode) {
       authMode = mode;
       const isCreate = mode === "create";
@@ -1837,17 +2138,21 @@
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("topbarPrivateId").textContent = `ID: ${currentUser.privateId}`;
+      document.getElementById("composerIdBadge").textContent = `ID: ${currentUser.privateId}`;
+      setAvatarContent(document.getElementById("composerAvatar"), currentUser.name, currentUser.photoUrl);
       document.getElementById("setActiveStatus").checked = Boolean(prefs.activeStatus);
       document.getElementById("setBubbleSound").checked = Boolean(prefs.bubbleSound);
       syncViewportHeight();
 
       if (!appInitialized) {
         appInitialized = true;
-        window.switchTab("chats");
+        window.switchTopSection("messenger");
       }
 
       subscribeToContacts();
       subscribeToStories();
+      subscribeToPosts();
+      subscribeToNotifications();
       setupPushNotifications(currentUser.privateIdDigits, false);
 
       if (storyCleanupInterval) clearInterval(storyCleanupInterval);
@@ -1870,6 +2175,8 @@
       if (unsubMessages) unsubMessages();
       if (unsubRoomMeta) unsubRoomMeta();
       if (unsubStories) unsubStories();
+      if (unsubPosts) unsubPosts();
+      if (unsubNotifications) unsubNotifications();
       Object.values(peerProfileUnsubs).forEach((fn) => fn && fn());
       Object.values(lastMsgUnsubs).forEach((fn) => fn && fn());
       peerProfileUnsubs = {};
@@ -1884,6 +2191,396 @@
       document.getElementById("authScreen").classList.remove("hidden");
     };
 
+    /* Notifications */
+    async function pushNotificationToUser(targetDigits, payload) {
+      if (!currentUser || !targetDigits || targetDigits === currentUser.privateIdDigits) return;
+      await addDoc(collection(db, "lifeline_users", targetDigits, "notifications"), {
+        type: payload.type || "info",
+        actorDigits: currentUser.privateIdDigits,
+        actorName: currentUser.name,
+        text: payload.text || "",
+        peerDigits: payload.peerDigits || currentUser.privateIdDigits,
+        postId: payload.postId || "",
+        read: false,
+        createdAt: Date.now()
+      }).catch(() => {});
+    }
+
+    function subscribeToNotifications() {
+      if (!currentUser) return;
+      if (unsubNotifications) unsubNotifications();
+      const qNotif = query(
+        collection(db, "lifeline_users", currentUser.privateIdDigits, "notifications"),
+        orderBy("createdAt", "desc"),
+        limitToLast(40)
+      );
+      initialNotifLoaded = false;
+      knownNotifIds = new Set();
+      unsubNotifications = onSnapshot(qNotif, (snap) => {
+        notificationsList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        let hasNewUnread = false;
+        for (const n of notificationsList) {
+          if (initialNotifLoaded && !knownNotifIds.has(n.id) && !n.read) hasNewUnread = true;
+          knownNotifIds.add(n.id);
+        }
+        initialNotifLoaded = true;
+        updateNotifBadge();
+        renderNotifications();
+        if (hasNewUnread) {
+          playBubbleSound();
+          const top = notificationsList[0];
+          if (document.hidden && top) {
+            showBrowserNotification(top.actorName || "Life Line", top.text || "New activity");
+          }
+        }
+      });
+    }
+
+    function updateNotifBadge() {
+      const unread = notificationsList.filter((n) => !n.read).length;
+      const badge = document.getElementById("notifBadge");
+      if (!badge) return;
+      badge.textContent = String(unread > 99 ? "99+" : unread);
+      badge.classList.toggle("hidden", unread === 0);
+    }
+
+    window.markAllNotificationsRead = async function () {
+      if (!currentUser) return;
+      const unread = notificationsList.filter((n) => !n.read);
+      for (const n of unread) {
+        await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits, "notifications", n.id), {
+          read: true
+        }).catch(() => {});
+      }
+    };
+
+    window.handleNotificationClick = async function (notifId) {
+      const n = notificationsList.find((x) => x.id === notifId);
+      if (!n || !currentUser) return;
+      if (!n.read) {
+        await updateDoc(doc(db, "lifeline_users", currentUser.privateIdDigits, "notifications", notifId), {
+          read: true
+        }).catch(() => {});
+      }
+      if (n.type === "message" && n.peerDigits) {
+        setTopNavActive("messenger");
+        showOnlyView("view-chats", "Chats");
+        window.openConversation(n.peerDigits);
+      } else {
+        setTopNavActive("home");
+        showOnlyView("view-home", "Home");
+        renderHomeFeed();
+      }
+    };
+
+    function renderNotifications() {
+      const el = document.getElementById("notificationsList");
+      if (!el) return;
+      if (!notificationsList.length) {
+        el.innerHTML = `<div class="empty-state">No notifications yet. Messages, likes, comments & replies will appear here.</div>`;
+        return;
+      }
+      el.innerHTML = notificationsList.map((n) => {
+        const icon = n.type === "message" ? "💬" : n.type === "like" ? "❤️" : n.type === "reply" ? "↩" : "💬";
+        return `
+          <div class="notif-card ${n.read ? "" : "unread"}" onclick="window.handleNotificationClick('${n.id}')">
+            <div class="notif-icon">${icon}</div>
+            <div class="row-main">
+              <div class="row-name">
+                <span>${escapeHtml(n.actorName || "User")}</span>
+                <span class="id-pill-inline">${escapeHtml(formatPrivateId(n.actorDigits || ""))}</span>
+              </div>
+              <div class="row-sub" style="white-space:normal;color:var(--text);">${escapeHtml(n.text || "")}</div>
+              <div class="row-id-line">${new Date(Number(n.createdAt || Date.now())).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Home Feed Posts (Only connected inbox friends + self) */
+    function subscribeToPosts() {
+      if (unsubPosts) unsubPosts();
+      const qPosts = query(collection(db, "lifeline_posts"), orderBy("createdAt", "desc"), limitToLast(40));
+      unsubPosts = onSnapshot(qPosts, (snap) => {
+        postsList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderHomeFeed();
+      });
+    }
+
+    window.handlePostPhotoSelect = function (event) {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxDim = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          if (dataUrl.length > MAX_POST_PHOTO_CHARS) {
+            alert("ছবির সাইজ একটু বড়। ছোট ছবি সিলেক্ট করুন।");
+            return;
+          }
+          pendingPostPhotoDataUrl = dataUrl;
+          document.getElementById("postPhotoPreviewImg").src = dataUrl;
+          document.getElementById("postPhotoPreviewWrap").classList.remove("hidden");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearPostPhoto = function () {
+      pendingPostPhotoDataUrl = "";
+      document.getElementById("postPhotoPreviewImg").removeAttribute("src");
+      document.getElementById("postPhotoPreviewWrap").classList.add("hidden");
+    };
+
+    window.createFeedPost = async function () {
+      if (!currentUser) return;
+      const textEl = document.getElementById("postTextInput");
+      const text = (textEl.value || "").trim();
+      if (!text && !pendingPostPhotoDataUrl) return;
+
+      const btn = document.getElementById("publishPostBtn");
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "lifeline_posts"), {
+          authorDigits: currentUser.privateIdDigits,
+          authorName: currentUser.name,
+          authorPhoto: currentUser.photoUrl || "",
+          text,
+          imageData: pendingPostPhotoDataUrl || "",
+          likes: {},
+          comments: [],
+          createdAt: Date.now()
+        });
+        textEl.value = "";
+        window.clearPostPhoto();
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.togglePostLike = async function (postId) {
+      if (!currentUser) return;
+      const post = postsList.find((p) => p.id === postId);
+      if (!post) return;
+      const myDigits = currentUser.privateIdDigits;
+      const likes = { ...(post.likes || {}) };
+      const wasLiked = Boolean(likes[myDigits]);
+      if (wasLiked) delete likes[myDigits];
+      else likes[myDigits] = true;
+
+      await updateDoc(doc(db, "lifeline_posts", postId), { likes }).catch(() => {});
+      if (!wasLiked && post.authorDigits !== myDigits) {
+        await pushNotificationToUser(post.authorDigits, {
+          type: "like",
+          text: `liked your post: "${(post.text || "Photo").slice(0, 45)}"`,
+          postId
+        });
+      }
+    };
+
+    window.toggleReplyInput = function (key) {
+      activeReplyCommentKey = activeReplyCommentKey === key ? null : key;
+      renderHomeFeed();
+    };
+
+    window.addPostComment = async function (e, postId) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = (input?.value || "").trim();
+      if (!text) return;
+
+      const post = postsList.find((p) => p.id === postId);
+      if (!post) return;
+
+      const commentObj = {
+        id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        authorDigits: currentUser.privateIdDigits,
+        authorName: currentUser.name,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        replies: []
+      };
+      const nextComments = [...(post.comments || []), commentObj];
+      input.value = "";
+      await updateDoc(doc(db, "lifeline_posts", postId), { comments: nextComments }).catch(() => {});
+
+      if (post.authorDigits !== currentUser.privateIdDigits) {
+        await pushNotificationToUser(post.authorDigits, {
+          type: "comment",
+          text: `commented: "${text.slice(0, 50)}"`,
+          postId
+        });
+      }
+    };
+
+    window.addCommentReply = async function (e, postId, commentId) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const key = `${postId}_${commentId}`;
+      const input = document.getElementById(`reply-input-${key}`);
+      const text = (input?.value || "").trim();
+      if (!text) return;
+
+      const post = postsList.find((p) => p.id === postId);
+      if (!post) return;
+
+      let targetCommentAuthor = "";
+      const nextComments = (post.comments || []).map((c) => {
+        if (c.id !== commentId) return c;
+        targetCommentAuthor = c.authorDigits;
+        const nextReplies = [
+          ...(c.replies || []),
+          {
+            id: `r_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            authorDigits: currentUser.privateIdDigits,
+            authorName: currentUser.name,
+            text,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          }
+        ];
+        return { ...c, replies: nextReplies };
+      });
+
+      activeReplyCommentKey = null;
+      await updateDoc(doc(db, "lifeline_posts", postId), { comments: nextComments }).catch(() => {});
+
+      const notifyTargets = new Set([post.authorDigits, targetCommentAuthor]);
+      notifyTargets.delete(currentUser.privateIdDigits);
+      for (const target of notifyTargets) {
+        await pushNotificationToUser(target, {
+          type: "reply",
+          text: `replied to a comment: "${text.slice(0, 50)}"`,
+          postId
+        });
+      }
+    };
+
+    window.deleteFeedPost = async function (postId) {
+      if (!currentUser) return;
+      const post = postsList.find((p) => p.id === postId);
+      if (!post || post.authorDigits !== currentUser.privateIdDigits) return;
+      await deleteDoc(doc(db, "lifeline_posts", postId)).catch(() => {});
+    };
+
+    function renderHomeFeed() {
+      const feedEl = document.getElementById("homeFeedList");
+      if (!feedEl || !currentUser) return;
+
+      const allowedDigits = new Set([currentUser.privateIdDigits, ...contactsList.map((c) => c.privateIdDigits)]);
+      const visiblePosts = postsList.filter((p) => allowedDigits.has(p.authorDigits));
+
+      if (!visiblePosts.length) {
+        feedEl.innerHTML = `<div class="empty-state" style="font-size:16px;font-weight:700;">No post</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = visiblePosts.map((p) => {
+        const prof = peerProfilesMap[p.authorDigits] || {};
+        const name = p.authorDigits === currentUser.privateIdDigits ? currentUser.name : (prof.name || p.authorName || "User");
+        const photo = p.authorDigits === currentUser.privateIdDigits ? currentUser.photoUrl : (prof.photoUrl || p.authorPhoto || "");
+        const likesCount = Object.keys(p.likes || {}).length;
+        const isLiked = Boolean(p.likes?.[currentUser.privateIdDigits]);
+        const comments = p.comments || [];
+        const totalComments = comments.reduce((acc, c) => acc + 1 + (c.replies?.length || 0), 0);
+        const isMine = p.authorDigits === currentUser.privateIdDigits;
+
+        const commentsHtml = comments.map((c) => {
+          const replyKey = `${p.id}_${c.id}`;
+          const repliesHtml = (c.replies || []).map((r) => `
+            <div class="reply-chip">
+              <span class="comment-author">${escapeHtml(r.authorName)}</span>
+              <span class="id-pill-inline">${escapeHtml(formatPrivateId(r.authorDigits || ""))}</span>
+              <div class="comment-text">${escapeHtml(r.text)}</div>
+            </div>
+          `).join("");
+
+          return `
+            <div class="comment-item">
+              <div class="comment-author">${escapeHtml(c.authorName)} <span class="id-pill-inline">${escapeHtml(formatPrivateId(c.authorDigits || ""))}</span></div>
+              <div class="comment-text">${escapeHtml(c.text)}</div>
+              <div class="comment-meta-row">
+                <span>${escapeHtml(c.time || "")}</span>
+                <button type="button" class="link-action" onclick="window.toggleReplyInput('${replyKey}')">Reply</button>
+              </div>
+              ${repliesHtml ? `<div class="replies-wrap">${repliesHtml}</div>` : ""}
+              ${activeReplyCommentKey === replyKey ? `
+                <form class="comment-form" onsubmit="window.addCommentReply(event, '${p.id}', '${c.id}')">
+                  <input id="reply-input-${replyKey}" class="input" type="text" placeholder="Write a reply..." required />
+                  <button class="btn btn-primary btn-sm" style="width:auto;border-radius:999px;" type="submit">Reply</button>
+                </form>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                <div class="avatar" style="width:38px;height:38px;font-size:13px;">
+                  ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" />` : getInitials(name)}
+                </div>
+                <div style="min-width:0;">
+                  <div class="row-name">${escapeHtml(name)}</div>
+                  <div class="row-id-line">
+                    <span class="id-pill-inline">ID: ${escapeHtml(formatPrivateId(p.authorDigits))}</span>
+                    • ${new Date(Number(p.createdAt || Date.now())).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  </div>
+                </div>
+              </div>
+              ${isMine ? `<button class="btn btn-outline btn-sm" style="color:var(--danger);" type="button" onclick="window.deleteFeedPost('${p.id}')">Delete</button>` : ""}
+            </div>
+            ${p.text ? `<div class="post-caption">${escapeHtml(p.text)}</div>` : ""}
+            ${p.imageData ? `<img class="post-photo" src="${p.imageData}" alt="Post photo" onclick="window.openPostPhotoModal('${p.id}')" />` : ""}
+            <div class="post-stats"><span>${likesCount} Likes</span><span>${totalComments} Comments</span></div>
+            <div class="post-bar">
+              <button type="button" class="post-action-btn ${isLiked ? "liked" : ""}" onclick="window.togglePostLike('${p.id}')">👍 ${isLiked ? "Liked" : "Like"}</button>
+              <button type="button" class="post-action-btn" onclick="document.getElementById('comment-input-${p.id}')?.focus()">💬 Comment</button>
+            </div>
+            <div class="comments-box">
+              ${commentsHtml}
+              <form class="comment-form" onsubmit="window.addPostComment(event, '${p.id}')">
+                <input id="comment-input-${p.id}" class="input" type="text" placeholder="Write a comment..." required />
+                <button class="btn btn-primary btn-sm" style="width:auto;border-radius:999px;" type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openPostPhotoModal = function (postId) {
+      const p = postsList.find((x) => x.id === postId);
+      if (!p?.imageData) return;
+      activeStoryOwnerDigits = null;
+      document.getElementById("storyAuthorAvatar").textContent = "🖼️";
+      document.getElementById("storyAuthorName").textContent = p.authorName || "Post";
+      document.getElementById("storyTimeText").textContent = "Inbox Post";
+      document.getElementById("deleteMyStoryBtn").classList.add("hidden");
+      document.getElementById("addNewStoryBtn").classList.add("hidden");
+      document.getElementById("storyInteractBox").classList.add("hidden");
+      document.getElementById("storySeenPanel").classList.add("hidden");
+      document.getElementById("storyMediaStage").innerHTML = `<img src="${p.imageData}" alt="Post" />`;
+      document.getElementById("storyModal").classList.remove("hidden");
+    };
+
     function subscribeToPeerProfile(peerDigits) {
       if (peerProfileUnsubs[peerDigits]) return;
       peerProfileUnsubs[peerDigits] = onSnapshot(doc(db, "lifeline_users", peerDigits), (snap) => {
@@ -1891,6 +2588,7 @@
         peerProfilesMap[peerDigits] = snap.data();
         window.renderChats();
         renderContacts();
+        renderHomeFeed();
         if (activePeer && activePeer.privateIdDigits === peerDigits) {
           updateConversationHeaderStatus();
         }
@@ -1929,6 +2627,7 @@
         window.renderChats();
         renderContacts();
         renderStoriesStrip();
+        renderHomeFeed();
       });
     }
 
@@ -2223,6 +2922,12 @@
         createdAt: createdAtMs,
         serverTs: serverTimestamp()
       });
+
+      await pushNotificationToUser(ownerDigits, {
+        type: "message",
+        text: textContent,
+        peerDigits: currentUser.privateIdDigits
+      });
     }
 
     window.sendStoryReaction = async function (emoji) {
@@ -2261,12 +2966,10 @@
     };
 
     window.switchTab = function (tab) {
+      if (tab === "chats") setTopNavActive("messenger");
+      else setTopNavActive("");
       const titles = { chats: "Chats", contacts: "Contacts", profile: "Profile", settings: "Settings" };
-      document.getElementById("topbarTitle").textContent = titles[tab] || "Life Line";
-      ["chats", "contacts", "profile", "settings"].forEach((t) => {
-        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
-        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
-      });
+      showOnlyView(`view-${tab}`, titles[tab] || "Life Line");
       if (tab === "profile") renderProfile();
     };
 
@@ -2916,6 +3619,12 @@
         createdAt: createdAtMs,
         serverTs: serverTimestamp()
       });
+
+      await pushNotificationToUser(activePeer.privateIdDigits, {
+        type: "message",
+        text: text || "Sent a photo",
+        peerDigits: currentUser.privateIdDigits
+      });
     };
 
     window.startCall = function (type) {
@@ -2994,9 +3703,11 @@
       currentUser.bio = newBio;
       currentUser.photoUrl = newPhoto;
       localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      setAvatarContent(document.getElementById("composerAvatar"), currentUser.name, currentUser.photoUrl);
       window.toggleProfileEdit(false);
       renderProfile();
       renderStoriesStrip();
+      renderHomeFeed();
     };
 
     window.copyMyId = function () {
